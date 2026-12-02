@@ -3262,6 +3262,34 @@ a {
     }
 }
 
+/* Keep the brass accent deliberate rather than decorative. */
+.gold-gradient-text,
+.hero-title .gold {
+    background: none !important;
+    color: var(--gold-light) !important;
+    -webkit-text-fill-color: currentColor !important;
+    text-shadow: none !important;
+}
+
+.hero-badge .pulse-dot,
+.timeline-item.current .timeline-dot,
+.chatbot-trigger,
+.whatsapp-float {
+    animation: none !important;
+}
+
+.roi-badge,
+.popular-badge,
+.plan-tier,
+.timeline-status {
+    box-shadow: none !important;
+}
+
+.why-invest-item strong,
+.plan-features strong {
+    color: var(--text-primary);
+}
+
 /* ---------- UI refinement pass ---------- */
 .navbar {
     padding: 14px 0;
