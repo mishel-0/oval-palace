@@ -24,10 +24,13 @@ function initNavbar() {
 
     // Mobile Toggle
     hamburger.onclick = () => {
-        hamburger.classList.toggle('active');
-        if (mobileMenu) mobileMenu.classList.toggle('active');
-        if (overlay) overlay.classList.toggle('active');
-        document.body.style.overflow = (mobileMenu && mobileMenu.classList.contains('active')) ? 'hidden' : '';
+        const isOpen = !hamburger.classList.contains('active');
+        hamburger.classList.toggle('active', isOpen);
+        if (mobileMenu) mobileMenu.classList.toggle('active', isOpen);
+        if (overlay) overlay.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+        hamburger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        document.body.style.overflow = isOpen ? 'hidden' : '';
     };
 
     if (overlay) {
@@ -35,6 +38,8 @@ function initNavbar() {
             hamburger.classList.remove('active');
             mobileMenu.classList.remove('active');
             overlay.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Open navigation menu');
             document.body.style.overflow = '';
         };
     }
@@ -56,6 +61,18 @@ function initNavbar() {
             ticking = true;
         }
     }, { passive: true });
+}
+
+function closeMobileMenu() {
+    const hamburger = document.getElementById('navHamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('mobileOverlay');
+    hamburger?.classList.remove('active');
+    mobileMenu?.classList.remove('active');
+    overlay?.classList.remove('active');
+    hamburger?.setAttribute('aria-expanded', 'false');
+    hamburger?.setAttribute('aria-label', 'Open navigation menu');
+    document.body.style.overflow = '';
 }
 
 // 3. UNIVERSAL INTERSECTION OBSERVER (THE BRAIN)
