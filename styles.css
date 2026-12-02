@@ -3262,6 +3262,69 @@ a {
     }
 }
 
+/* Editorial rhythm for repeated homepage modules. */
+@media (min-width: 769px) {
+    .amenities-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .amenity-card:nth-child(1),
+    .amenity-card:nth-child(2) {
+        grid-column: span 6;
+        min-height: 190px;
+    }
+
+    .amenity-card:nth-child(n + 3) {
+        grid-column: span 4;
+    }
+}
+
+.amenity-card {
+    background: var(--bg-card);
+    border-color: var(--border-subtle);
+    box-shadow: none;
+}
+
+.amenity-card::before {
+    display: none;
+}
+
+.amenity-card:hover {
+    transform: none;
+    border-color: var(--border-strong);
+    background: var(--bg-card-hover);
+}
+
+.plans-grid .plan-card {
+    box-shadow: none;
+}
+
+.plans-grid .plan-card.featured {
+    border-color: var(--border-strong);
+    transform: none;
+}
+
+.popular-badge,
+.benefit-popular-badge {
+    background: var(--gold);
+    color: #1a170f;
+    box-shadow: none;
+}
+
+@media (max-width: 768px) {
+    .amenities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .amenity-card:nth-child(1),
+    .amenity-card:nth-child(2),
+    .amenity-card:nth-child(n + 3) {
+        grid-column: auto;
+        min-height: 0;
+    }
+}
+
 /* Keep the brass accent deliberate rather than decorative. */
 .gold-gradient-text,
 .hero-title .gold {
