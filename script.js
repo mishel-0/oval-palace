@@ -206,7 +206,7 @@ function closeBookingModal() {
     document.getElementById('bookingForm').reset();
 }
 
-function submitBooking(e) {
+async function submitBooking(e) {
     e.preventDefault();
 
     const data = {
@@ -223,11 +223,16 @@ function submitBooking(e) {
     bookings.push(data);
     localStorage.setItem('ovalPalace_bookings', JSON.stringify(bookings));
 
-    // Save as lead + Email
-    saveLead(data.name, data.email, data.phone, 'slot-booking', {
+    const delivered = await saveLead(data.name, data.email, data.phone, 'slot-booking', {
         'Investment Plan': data.plan,
         'Payment Mode': data.paymentMode
     });
+
+    if (!delivered) {
+        const error = document.getElementById('bookingFormError');
+        if (error) error.hidden = false;
+        return;
+    }
 
     // Show success with professional transition
     const modalContent = document.querySelector('#bookingModal .modal');
@@ -384,18 +389,10 @@ function saveLead(name, email, phone, source, extra = {}) {
     leads.push({ name, email, phone, source, ...extra, timestamp });
     localStorage.setItem('ovalPalace_leads', JSON.stringify(leads));
 
-    // 1.5 Fire GA4 conversion event so leads can be attributed by source/page/campaign
-    if (typeof gtag === 'function') {
-        gtag('event', 'generate_lead', {
-            lead_source: source,
-            page_path: window.location.pathname
-        });
-    }
-
     // 2. Send email via Web3Forms
     if (WEB3FORMS_KEY === 'YOUR_ACCESS_KEY_HERE') {
         console.warn('[Oval Palace] Web3Forms key not set. Email not sent. Get your key at https://web3forms.com');
-        return;
+        return Promise.resolve(false);
     }
 
     // Build the email body with all details
@@ -441,7 +438,7 @@ Phone: ${phone}
         ...extra
     };
 
-    fetch('https://api.web3forms.com/submit', {
+    return fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -449,13 +446,23 @@ Phone: ${phone}
     .then(res => res.json())
     .then(data => {
         if (data.success) {
+            if (typeof gtag === 'function') {
+                gtag('event', 'generate_lead', {
+                    lead_source: source,
+                    page_path: window.location.pathname,
+                    delivery_status: 'success'
+                });
+            }
             console.log(`Lead emailed successfully [${source}]: ${name}`);
+            return true;
         } else {
             console.error('❌ Email failed:', data.message);
+            return false;
         }
     })
     .catch(err => {
         console.error('❌ Email error:', err);
+        return false;
     });
 }
 
@@ -561,7 +568,7 @@ const chatFlow = {
     },
     bookslot: {
         messages: [
-            "To book a slot, scroll to Investment Plans and choose Book This Slot on your preferred plan",
+            "To request plan details, scroll to Investment Plans and choose Request plan details on the contribution level you want to discuss",
             "Or I can capture your details and our team will call you. Would you like that?"
         ],
         options: [
