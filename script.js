@@ -400,11 +400,11 @@ function saveLead(name, email, phone, source, extra = {}) {
 
     // Build the email body with all details
     const sourceLabels = {
-        'chatbot': '🤖 Chatbot Lead',
-        'contact-form': '📩 Contact Form',
-        'appointment': '📅 Appointment Booking',
-        'slot-booking': '💰 Investment Slot Booking',
-        'newsletter': '📰 Newsletter Subscription'
+        'chatbot': 'Chatbot lead',
+        'contact-form': 'Contact form',
+        'appointment': 'Appointment booking',
+        'slot-booking': 'Investment slot booking',
+        'newsletter': 'Newsletter subscription'
     };
 
     let messageBody = `
@@ -413,9 +413,9 @@ function saveLead(name, email, phone, source, extra = {}) {
 Source: ${sourceLabels[source] || source}
 Time: ${readableTime}
 
-👤 Name: ${name}
-📧 Email: ${email}
-📱 Phone: ${phone}
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
 `;
 
     // Append extra fields
@@ -431,7 +431,7 @@ Time: ${readableTime}
     // Send via Web3Forms API
     const formData = {
         access_key: WEB3FORMS_KEY,
-        subject: `🔔 New ${sourceLabels[source] || source} — Oval Palace Resort`,
+        subject: `New ${sourceLabels[source] || source} — Oval Palace Resort`,
         from_name: 'Oval Palace Resort',
         name: name,
         email: email,
@@ -449,7 +449,7 @@ Time: ${readableTime}
     .then(res => res.json())
     .then(data => {
         if (data.success) {
-            console.log(`✅ Lead emailed successfully [${source}]: ${name}`);
+            console.log(`Lead emailed successfully [${source}]: ${name}`);
         } else {
             console.error('❌ Email failed:', data.message);
         }
@@ -472,7 +472,7 @@ let chatState = {
 const chatFlow = {
     greeting: {
         messages: [
-            "Welcome to Oval Palace Resort! 🏡",
+            "Welcome to Oval Palace Resort",
             "I'm your virtual assistant, available 24/7 to help you explore investment opportunities.",
             "May I know your name?"
         ],
@@ -481,34 +481,34 @@ const chatFlow = {
     },
     interest: {
         getMessage: (name) => [
-            `Nice to meet you, ${name}! 😊`,
+            `Nice to meet you, ${name}`,
             "How can I help you today?"
         ],
         options: [
-            { label: '💰 Investment Plans', value: 'investment' },
-            { label: '📅 Book Appointment', value: 'appointment' },
-            { label: '🏗️ Construction Status', value: 'construction' },
-            { label: 'ℹ️ General Info', value: 'info' }
+            { label: 'Investment plans', value: 'investment' },
+            { label: 'Book an appointment', value: 'appointment' },
+            { label: 'Construction status', value: 'construction' },
+            { label: 'General information', value: 'info' }
         ],
         next: 'capture'
     },
     investment: {
         messages: [
             "Great choice! Oval Palace offers 6 flexible investment plans:",
-            "🥈 1 Unit — ₹5,000/month (Total: ₹5 Lakh)\n🥇 2 Units — ₹10,000/month (Total: ₹10 Lakh)\n💎 4 Units — ₹20,000/month (Total: ₹20 Lakh)\n🏆 10 Units — ₹50,000/month (Total: ₹50 Lakh)\n👑 15 Units — ₹75,000/month (Total: ₹75 Lakh)\n💫 20 Units — ₹1,00,000/month (Total: ₹1 Crore)",
-            "All plans are built on our Institutional Standard of architectural excellence and secure capital preservation!",
+            "1 Unit — ₹5,000/month (Total: ₹5 Lakh)\n2 Units — ₹10,000/month (Total: ₹10 Lakh)\n4 Units — ₹20,000/month (Total: ₹20 Lakh)\n10 Units — ₹50,000/month (Total: ₹50 Lakh)\n15 Units — ₹75,000/month (Total: ₹75 Lakh)\n20 Units — ₹1,00,000/month (Total: ₹1 Crore)",
+            "Each plan is governed by the investment agreement and project disclosures",
             "Would you like to book a slot or speak with our sales manager?"
         ],
         options: [
-            { label: '✅ Book a Slot', value: 'bookslot' },
-            { label: '📞 Talk to Sales', value: 'appointment' }
+            { label: 'Book a slot', value: 'bookslot' },
+            { label: 'Talk to sales', value: 'appointment' }
         ]
     },
     appointment: {
         messages: [
-            "I'd love to connect you with our sales manager! 📞",
+            "Our sales manager can help with the next steps",
             "You can call us directly at:",
-            "📱 +91 799 497 1100",
+            "+91 799 497 1100",
             "Or scroll down to book an appointment through our calendar. Can I get your email and phone to schedule a callback?"
         ],
         expectsInput: true,
@@ -516,25 +516,25 @@ const chatFlow = {
     },
     construction: {
         messages: [
-            "Oval Palace is currently in the Foundation & Structure phase! 🏗️",
-            "✅ Land Acquisition — Complete\n✅ Design & Architecture — Complete\n🔨 Foundation & Structure — In Progress\n⏳ Interior & Finishing — Q1 2027\n🎉 Grand Opening — Q2 2028",
+            "Oval Palace is currently in the Foundation and Structure phase",
+            "Land acquisition — Complete\nDesign and architecture — Complete\nFoundation and structure — In progress\nInterior and finishing — Q1 2027\nGrand opening — Q2 2028",
             "Want to explore investment plans or visit the site?"
         ],
         options: [
-            { label: '💰 See Plans', value: 'investment' },
-            { label: '📅 Schedule Visit', value: 'appointment' }
+            { label: 'See plans', value: 'investment' },
+            { label: 'Schedule a visit', value: 'appointment' }
         ]
     },
     info: {
         messages: [
-            "Oval Palace Resort is a premium luxury resort by Nalakath Holdings LLP. 🌴",
-            "Key Highlights:\n🏡 Premium Luxury Property\n💰 12% p.a. Returns\n🔄 Buyback Guarantee\n📈 Capital Appreciation\n🌊 Infinity Pool, Spa, Restaurant & more!",
+            "Oval Palace Resort is a premium hospitality project by Nalakath Holdings LLP",
+            "Key highlights:\nPremium hospitality property\nUp to 12% p.a. target return\nBuyback terms explained in the agreement\nCapital appreciation potential\nInfinity pool, spa, restaurant and more",
             "Visit www.nalakathholdings.com for more details.",
             "Interested in investing?"
         ],
         options: [
-            { label: '💰 Investment Plans', value: 'investment' },
-            { label: '📞 Contact Sales', value: 'appointment' }
+            { label: 'Investment plans', value: 'investment' },
+            { label: 'Contact sales', value: 'appointment' }
         ]
     },
     getEmail: {
@@ -549,31 +549,31 @@ const chatFlow = {
     },
     thankyou: {
         getMessage: (name) => [
-            `Thank you, ${name}! 🎉`,
+            `Thank you, ${name}`,
             "Our investment advisor will reach out to you within 24 hours.",
             "In the meantime, feel free to explore the investment plans on this page or call us at +91 799 497 1100.",
             "Is there anything else I can help with?"
         ],
         options: [
-            { label: '💰 See Plans', value: 'investment' },
-            { label: '👋 That\'s all', value: 'bye' }
+            { label: 'See plans', value: 'investment' },
+            { label: "That's all", value: 'bye' }
         ]
     },
     bookslot: {
         messages: [
-            "To book a slot, please scroll up to the Investment Plans section and click 'Book This Slot' on your preferred plan! ⬆️",
+            "To book a slot, scroll to Investment Plans and choose Book This Slot on your preferred plan",
             "Or I can capture your details and our team will call you. Would you like that?"
         ],
         options: [
-            { label: '✅ Yes, capture my details', value: 'getEmail' },
-            { label: '⬆️ I\'ll book above', value: 'bye' }
+            { label: 'Yes, capture my details', value: 'getEmail' },
+            { label: "I'll book above", value: 'bye' }
         ]
     },
     bye: {
         messages: [
-            "Thank you for your interest in Oval Palace Resort! 🌟",
+            "Thank you for your interest in Oval Palace Resort",
             "Feel free to reach out anytime. We're here 24/7.",
-            "Have a wonderful day! 😊"
+            "Have a wonderful day"
         ]
     }
 };
@@ -674,13 +674,13 @@ function handleChatOption(value) {
 
     // Show user's selection
     const labels = {
-        'investment': '💰 Investment Plans',
-        'appointment': '📅 Book Appointment',
-        'construction': '🏗️ Construction Status',
-        'info': 'ℹ️ General Info',
-        'bookslot': '✅ Book a Slot',
-        'getEmail': '✅ Yes, capture my details',
-        'bye': '👋 That\'s all'
+        'investment': 'Investment plans',
+        'appointment': 'Book an appointment',
+        'construction': 'Construction status',
+        'info': 'General information',
+        'bookslot': 'Book a slot',
+        'getEmail': 'Yes, capture my details',
+        'bye': "That's all"
     };
 
     addUserMessage(labels[value] || value);
@@ -721,7 +721,7 @@ function processUserInput(message) {
             const cleanMsg = message.trim().toLowerCase();
             
             if (cleanMsg.length < 2 || invalidNames.includes(cleanMsg) || !/^[a-zA-Z\s.-]+$/.test(cleanMsg)) {
-                showBotMessages(["Please enter a valid name so I know who I'm talking to! 😊"]);
+                showBotMessages(["Please enter a valid name so I know who I'm talking to"]);
                 return;
             }
             
@@ -764,9 +764,9 @@ function processUserInput(message) {
                 "Thanks for your message! Let me help you with that.",
                 "Here are some things I can help with:"
             ], [
-                { label: '💰 Investment Plans', value: 'investment' },
-                { label: '📅 Book Appointment', value: 'appointment' },
-                { label: '🏗️ Construction Status', value: 'construction' }
+                { label: 'Investment plans', value: 'investment' },
+                { label: 'Book an appointment', value: 'appointment' },
+                { label: 'Construction status', value: 'construction' }
             ]);
             break;
     }

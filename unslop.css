@@ -1,0 +1,338 @@
+/* Oval Palace Resort — unslop layer
+   Shared restraint for the whole static site. The resort imagery, brass mark,
+   and investment calculator are the visual moments; the chrome stays quiet. */
+
+:root {
+    --unslop-bg: #161513;
+    --unslop-surface: #1c1a18;
+    --unslop-raised: #262421;
+    --unslop-line: rgba(239, 233, 222, 0.10);
+    --unslop-text: #efe9de;
+    --unslop-secondary: #aaa398;
+    --unslop-muted: #8a847a;
+    --unslop-accent: #c9a84c;
+    --unslop-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --unslop-radius-sm: 8px;
+    --unslop-radius-md: 12px;
+    --unslop-radius-lg: 16px;
+}
+
+body {
+    background: var(--unslop-bg);
+    color: var(--unslop-text);
+}
+
+/* Shared visual direction: quiet charcoal surfaces, brushed brass accents,
+   and resort photography as the only rich visual moment. */
+body::before,
+body::after,
+.glow,
+.ambient-glow,
+.coming-soon-glow,
+.milestone-glow,
+.cinema-glow {
+    display: none !important;
+}
+
+html {
+    background: var(--unslop-bg);
+    scroll-behavior: smooth;
+}
+
+img,
+video {
+    max-width: 100%;
+}
+
+::selection {
+    color: #17140e;
+    background: var(--unslop-accent);
+}
+
+/* Finish-gate accessibility baseline */
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--unslop-accent) !important;
+    outline-offset: 3px;
+}
+
+:where(button, .btn-primary, .btn-secondary, .nav-cta, .plan-book-btn,
+    .calc-quick-btn, .phase-btn, .social-link, .reel-action) {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+:where(input, select, textarea) {
+    background: var(--unslop-raised) !important;
+    color: var(--unslop-text) !important;
+    border: 1px solid var(--unslop-line) !important;
+    border-radius: 10px !important;
+}
+
+:where(input, select, textarea)::placeholder {
+    color: var(--unslop-muted) !important;
+    opacity: 1;
+}
+
+:where(input, select, textarea):focus {
+    border-color: rgba(201, 168, 76, 0.70) !important;
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.14) !important;
+}
+
+.gold-gradient-text,
+.gold-text {
+    color: var(--unslop-accent) !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+}
+
+.section-label {
+    color: var(--unslop-accent);
+    letter-spacing: 0.12em;
+    text-transform: none;
+}
+
+.nri-region-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 16px;
+    display: grid;
+    place-items: center;
+    color: var(--unslop-accent);
+    border: 1px solid var(--unslop-line);
+    border-radius: 12px;
+}
+
+.nri-region-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.5;
+}
+
+.nav-links,
+.mobile-menu,
+.footer-links,
+.contact-socials {
+    gap: 12px;
+}
+
+.section-subtitle,
+.page-hero-subtitle,
+.article-body,
+.article-content {
+    color: var(--unslop-secondary);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .section-title,
+    .page-hero-title {
+        font-size: clamp(2rem, 9vw, 3rem);
+        line-height: 1.08;
+    }
+
+    .section-header-centered,
+    .section-header {
+        margin-bottom: 40px !important;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .nav-cta,
+    .plan-book-btn {
+        min-height: 48px;
+    }
+}
+
+.btn-primary,
+.nav-cta,
+.plan-book-btn,
+.reel-follow-btn {
+    background: var(--unslop-accent) !important;
+    color: #17140e !important;
+    border: 1px solid var(--unslop-accent) !important;
+    box-shadow: none !important;
+    border-radius: 10px !important;
+}
+
+.btn-primary:hover,
+.nav-cta:hover,
+.plan-book-btn:hover,
+.reel-follow-btn:hover {
+    background: #dfc26e !important;
+    color: #17140e !important;
+    transform: translateY(-1px);
+}
+
+.btn-secondary,
+.calc-quick-btn,
+.phase-btn {
+    background: var(--unslop-raised) !important;
+    color: var(--unslop-text) !important;
+    border: 1px solid var(--unslop-line) !important;
+    box-shadow: none !important;
+    border-radius: var(--unslop-radius-sm) !important;
+}
+
+.btn-secondary:hover,
+.calc-quick-btn:hover,
+.phase-btn:hover,
+.phase-btn.active {
+    background: #302c24 !important;
+    border-color: rgba(201, 168, 76, 0.45) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+}
+
+.card,
+.faq-card,
+.plan-card,
+.benefit-card,
+.amenity-card,
+.highlight-card,
+.timeline-item,
+.ranking-card,
+.vs-card,
+.blog-card,
+.social-card,
+.reel-card,
+.stat-card,
+.contact-form,
+.contact-info,
+.disclaimer-box,
+.cta-inline {
+    background: var(--unslop-surface) !important;
+    border: 1px solid var(--unslop-line) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important;
+    border-radius: var(--unslop-radius-lg) !important;
+}
+
+.card:hover,
+.faq-card:hover,
+.plan-card:hover,
+.benefit-card:hover,
+.amenity-card:hover,
+.highlight-card:hover,
+.blog-card:hover,
+.social-card:hover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24) !important;
+    transform: translateY(-1px);
+}
+
+.page-hero-overlay,
+.hero-overlay,
+.section-overlay {
+    background: linear-gradient(180deg, rgba(17, 16, 14, 0.22), rgba(17, 16, 14, 0.88)) !important;
+}
+
+/* Inline one-off glass treatments are common on the older pages. Normalize
+   them here so the shared layer still wins without rewriting every template. */
+[style*="backdrop-filter"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--unslop-surface) !important;
+}
+
+.blog-card-image {
+    background-image: none !important;
+    background-color: var(--unslop-raised) !important;
+}
+
+.section-title,
+.page-hero-title,
+h1, h2, h3, h4 {
+    text-shadow: none !important;
+}
+
+button,
+a,
+.card,
+.faq-card,
+.plan-card,
+.benefit-card,
+.amenity-card,
+.highlight-card,
+.blog-card,
+.social-card {
+    transition: color 160ms var(--unslop-ease), background-color 160ms var(--unslop-ease),
+        border-color 160ms var(--unslop-ease), opacity 160ms var(--unslop-ease),
+        transform 160ms var(--unslop-ease) !important;
+}
+
+/* Flatten legacy glass/gradient treatments without changing the page content. */
+[class*="glass"],
+[class*="gradient"],
+[class*="glow"] {
+    text-shadow: none !important;
+}
+
+.nav-links a,
+.mobile-menu a,
+.footer-links a {
+    color: var(--unslop-secondary);
+}
+
+.nav-links a:hover,
+.mobile-menu a:hover,
+.footer-links a:hover {
+    color: var(--unslop-text);
+}
+
+@media (max-width: 768px) {
+    .nav-links,
+    .mobile-menu {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: var(--unslop-surface) !important;
+        border: 1px solid var(--unslop-line) !important;
+    }
+}
+
+/* Decorative motion is removed; loading and media controls remain functional. */
+.reveal,
+.section-header,
+.timeline-item,
+.amenity-card,
+.plan-card,
+.benefit-card {
+    animation: none !important;
+}
+
+.whatsapp-float,
+.chatbot-trigger,
+.mobile-sticky-cta {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Keep motion for media feedback only; remove decorative pulses and shimmers. */
+.pulse,
+.pulse-dot,
+.reel-pulse,
+.ig-spin,
+.video-shimmer,
+.cinema-glow,
+.coming-soon-glow,
+.milestone-glow {
+    animation: none !important;
+}
+
+/* Internal utility labels should read like tools, not a marketing gimmick. */
+.ai-badge,
+[class*="watchdog"],
+[class*="neural"] {
+    letter-spacing: normal !important;
+    text-transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

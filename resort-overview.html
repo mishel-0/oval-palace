@@ -43,10 +43,6 @@
     <link rel="canonical" href="https://www.ovalpalaceresort.com/resort-overview" />
 
     <link rel="alternate" hreflang="en" href="https://www.ovalpalaceresort.com/resort-overview" />
-    <link rel="alternate" hreflang="en-IN" href="https://www.ovalpalaceresort.com/resort-overview" />
-    <link rel="alternate" hreflang="ml" href="https://www.ovalpalaceresort.com/resort-overview" />
-    <link rel="alternate" hreflang="hi" href="https://www.ovalpalaceresort.com/resort-overview" />
-    <link rel="alternate" hreflang="ar" href="https://www.ovalpalaceresort.com/resort-overview" />
     <link rel="alternate" hreflang="x-default" href="https://www.ovalpalaceresort.com/resort-overview" />
 
     <title>Resort Overview: Kerala Real Estate Investment | Oval Palace</title>
@@ -69,7 +65,7 @@
     <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.js"></script>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css?v=1.5">
+    <link rel="stylesheet" href="styles.css?v=1.6">
     <link rel="stylesheet" href="pages.css?v=1.2">
     <link rel="stylesheet" href="resort-overview.css?v=1.3">
 
@@ -108,12 +104,13 @@
     "@type": "VideoObject",
     "name": "Oval Palace Resort — Official Resort Film",
     "description": "Experience the luxury and elegance of Oval Palace Resort in Perinthalmanna, Kerala. A Nalakath Holdings project.",
-    "thumbnailUrl": "https://www.ovalpalaceresort.com/images/logo.png",
-    "contentUrl": "https://media.githubusercontent.com/media/mishel-0/oval-palace/main/videos/resort-preview.mp4",
+    "thumbnailUrl": "https://www.ovalpalaceresort.com/images/hero-1.webp",
+    "contentUrl": "https://www.ovalpalaceresort.com/videos/resort-preview.mp4",
     "uploadDate": "2026-05-03",
-    "duration": "PT2M30S"
+    "duration": "PT2M4S"
 }
     </script>
+    <link rel="stylesheet" href="unslop.css?v=1.0">
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
@@ -206,7 +203,10 @@
 
                 <!-- The theater frame -->
                 <div class="cinema-frame" id="cinemaFrame">
-                    <video id="cinemaVideo" data-src="https://media.githubusercontent.com/media/mishel-0/oval-palace/main/videos/resort-preview.mp4" playsinline muted loop preload="none" poster="images/hero-1.webp"></video>
+                    <video id="cinemaVideo" src="/videos/resort-preview.mp4" playsinline muted loop preload="metadata" poster="images/hero-1.webp" width="1920" height="1080">
+                        <source src="/videos/resort-preview.mp4" type="video/mp4">
+                        Your browser does not support embedded video. View the resort preview on our <a href="/construction">construction page</a>.
+                    </video>
 
                     <!-- Big center unmute button (shown while auto-previewing muted) -->
                     <button class="cinema-big-play" id="cinemaBigPlay" onclick="toggleCinemaPlay()" aria-label="Unmute and play">
@@ -311,15 +311,15 @@
                         <h4 class="reel-sidebar-title">More Reels</h4>
                         <div class="reel-thumb-list">
                             <!-- Clickable Thumbnails to change main video -->
-                            <div class="reel-thumb" onclick="changeMainReel('videos/reel-1.mp4', '🏡 Experience luxury redefined. Oval Palace Resort — Coming Soon! 🌟')">
+                            <div class="reel-thumb" onclick="changeMainReel('videos/reel-1.mp4', 'Experience the Oval Palace Resort vision')">
                                 <img src="images/reel-thumbs/reel-1-thumb.webp" alt="Reel 1" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
                                 <div class="reel-thumb-play"><i data-lucide="play"></i></div>
                             </div>
-                            <div class="reel-thumb" onclick="changeMainReel('videos/reel-2.mp4', '🏗️ Construction in full swing. Quality you can trust. 🧱')">
+                            <div class="reel-thumb" onclick="changeMainReel('videos/reel-2.mp4', 'Construction progress at Oval Palace Resort')">
                                 <img src="images/reel-thumbs/reel-2-thumb.webp" alt="Reel 2" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
                                 <div class="reel-thumb-play"><i data-lucide="play"></i></div>
                             </div>
-                            <div class="reel-thumb" onclick="changeMainReel('videos/reel-3.mp4', '🌊 Dive into paradise. Our infinity pool is taking shape. 🏊‍♂️')">
+                            <div class="reel-thumb" onclick="changeMainReel('videos/reel-3.mp4', 'The resort experience taking shape')">
                                 <img src="images/reel-thumbs/reel-3-thumb.webp" alt="Reel 3" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
                                 <div class="reel-thumb-play"><i data-lucide="play"></i></div>
                             </div>

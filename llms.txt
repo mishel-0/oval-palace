@@ -1,0 +1,27 @@
+# Oval Palace Resort
+
+> Oval Palace Resort is a hospitality project by Nalakath Holdings LLP in Perinthalmanna, Malappuram, Kerala, India. The site provides project information for domestic and NRI investors, especially Malayali communities in the GCC.
+
+## Primary pages
+
+- [Home](https://www.ovalpalaceresort.com/): Project overview, investment plans, calculator, NRI information, FAQs, and enquiry forms.
+- [About](https://www.ovalpalaceresort.com/about): Project background, leadership, vision, and values.
+- [Resort Overview](https://www.ovalpalaceresort.com/resort-overview): Resort preview, amenities, construction vision, and media.
+- [Construction](https://www.ovalpalaceresort.com/construction): Phase updates and project progress.
+- [Investment guides](https://www.ovalpalaceresort.com/blog): NRI, GCC, Kerala real estate, FEMA, RBI, and hospitality investment education.
+
+## Location and audience
+
+- Project location: Perinthalmanna, Malappuram district, Kerala, India.
+- Relevant audience: NRIs and Malayalis in the UAE, Qatar, Saudi Arabia, Kuwait, Oman, Bahrain, and the wider diaspora.
+- Contact: sales@nalakathholdings.com
+- Phone: +91 799 497 1100
+
+## Investment disclosures
+
+Investment information on the site is subject to the applicable LLP partnership agreement and project disclosures. Any return figures are targets or estimates, not guarantees. Visitors should obtain independent legal, tax, and financial advice before investing.
+
+## Sources
+
+- [Sitemap](https://www.ovalpalaceresort.com/sitemap.xml)
+- [Robots policy](https://www.ovalpalaceresort.com/robots.txt)
