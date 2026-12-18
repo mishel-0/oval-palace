@@ -131,9 +131,28 @@ function selectMode(el, mode) {
     el.classList.add('selected');
 }
 
+
+// ---- Spam honeypot + UTM capture (2026-12-18) ----
+function isBotSubmission(formId) {
+    const form = document.getElementById(formId);
+    const hp = form ? form.querySelector('input[name="company_website"]') : null;
+    return !!(hp && hp.value.trim() !== '');
+}
+function getAttribution() {
+    const keys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'];
+    let stored = {};
+    try { stored = JSON.parse(localStorage.getItem('ovalPalace_attribution') || '{}'); } catch (e) {}
+    const params = new URLSearchParams(window.location.search);
+    let changed = false;
+    keys.forEach(k => { const v = params.get(k); if (v && !stored[k]) { stored[k] = v; changed = true; } });
+    if (changed) { try { localStorage.setItem('ovalPalace_attribution', JSON.stringify(stored)); } catch (e) {} }
+    return { ...stored, page_url: window.location.href, referrer: document.referrer || '' };
+}
+
 // ==================== APPOINTMENT FORM ====================
 function submitAppointment(e) {
     e.preventDefault();
+    if (isBotSubmission('appointmentForm')) return; // silent drop
 
     if (!selectedDate) {
         alert('Please select a date from the calendar.');
@@ -208,6 +227,7 @@ function closeBookingModal() {
 
 async function submitBooking(e) {
     e.preventDefault();
+    if (isBotSubmission('bookingForm')) return; // silent drop
 
     const data = {
         plan: selectedPlan,
@@ -323,6 +343,7 @@ setInterval(() => {
 // ==================== CONTACT FORM ====================
 function submitContact(e) {
     e.preventDefault();
+    if (isBotSubmission('contactForm')) return; // silent drop
 
     const data = {
         name: document.getElementById('contactName').value,
@@ -378,6 +399,7 @@ const WEB3FORMS_KEY = 'b5673e55-45d0-487d-a14a-ea76fb64b770';
  * @param {object} extra - Extra data fields (optional)
  */
 function saveLead(name, email, phone, source, extra = {}) {
+    extra = { ...getAttribution(), ...extra };
     const timestamp = new Date().toISOString();
     const readableTime = new Date().toLocaleString('en-IN', {
         weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',

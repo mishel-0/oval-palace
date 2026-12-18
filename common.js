@@ -268,3 +268,55 @@ window.refreshObservers = () => {
 };
 window.openVideoModal = openVideoModal;
 window.closeVideoModal = closeVideoModal;
+
+// ---- WhatsApp lead tracking + page-context prefill (2026-12-18) ----
+// KPI: quality WhatsApp enquiries. Every wa.me link gets a page-aware
+// prefilled message (unless it already carries a specific one) and a
+// GA4 whatsapp_click event with page/source parameters.
+document.addEventListener('DOMContentLoaded', () => {
+    const pageTitle = (document.title || 'Oval Palace Resort').split('|')[0].trim();
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+        try {
+            const url = new URL(link.href);
+            const existing = url.searchParams.get('text') || '';
+            if (!existing || /interested in (the NRI investment opportunity at )?Oval Palace/.test(existing)) {
+                const calc = document.getElementById('calcAmount');
+                url.searchParams.set('text',
+                    "Hi, I'm interested in Oval Palace Resort partnership plans. Please share details. (Page: " +
+                    pageTitle + ' — ' + window.location.pathname + ')');
+                link.href = url.toString();
+            }
+        } catch (e) {}
+        link.addEventListener('click', () => {
+            const calc = document.getElementById('calcAmount');
+            if (link.id === 'calcWhatsApp' && calc && calc.value) {
+                try {
+                    const url = new URL(link.href);
+                    url.searchParams.set('text',
+                        "Hi, I used the Oval Palace calculator for an investment of ₹" +
+                        Number(calc.value).toLocaleString('en-IN') +
+                        ". Please share the partnership plan details and projected returns.");
+                    link.href = url.toString();
+                } catch (e) {}
+            }
+            if (typeof gtag === 'function') {
+                gtag('event', 'whatsapp_click', {
+                    page_path: window.location.pathname,
+                    page_title: pageTitle,
+                    link_source: link.id || link.className || 'whatsapp_link',
+                    link_text: (link.textContent || '').trim().slice(0, 60)
+                });
+            }
+        });
+    });
+    document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+        link.addEventListener('click', () => {
+            if (typeof gtag === 'function') {
+                gtag('event', 'call_click', {
+                    page_path: window.location.pathname,
+                    link_source: link.className || 'tel_link'
+                });
+            }
+        });
+    });
+});

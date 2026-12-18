@@ -73,7 +73,7 @@
     <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.js"></script>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css?v=2.1">
+    <link rel="stylesheet" href="styles.css?v=20261218">
 
     <!-- Schema Markup -->
     <!-- Resort Schema -->
@@ -94,7 +94,7 @@
         "streetAddress": "ASSN Tower, Opp Suzuki Nexa, Calicut Road, Angadipuram",
         "addressLocality": "Perinthalmanna",
         "addressRegion": "Kerala",
-        "postalCode": "679322",
+        "postalCode": "679321",
         "addressCountry": "IN"
     },
     "geo": {
@@ -195,7 +195,7 @@
         "streetAddress": "ASSN Tower, Opp Suzuki Nexa, Calicut Road, Angadipuram",
         "addressLocality": "Perinthalmanna",
         "addressRegion": "Kerala",
-        "postalCode": "679322",
+        "postalCode": "679321",
         "addressCountry": "IN"
     },
     "geo": {
@@ -286,14 +286,14 @@
         "name": "What is the minimum investment for NRI investors?",
         "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Investment plans start from 2 units at competitive rates. NRI investors receive the same unit pricing as domestic investors with additional repatriation benefits. Contact our NRI desk at +91-799-497-1100 or email sales@nalakathholdings.com for detailed pricing."
+            "text": "Investment plans start from ₹5 lakh (1 unit). Returns are targeted at up to 12% p.a. and are not guaranteed; they are governed by the partnership agreement. NRI investors receive the same unit pricing as domestic investors with additional repatriation benefits. Contact our NRI desk at +91-799-497-1100 or email sales@nalakathholdings.com for detailed pricing."
         }
     },{
         "@type": "Question",
         "name": "What is the best investment in Kerala for NRI in 2026?",
         "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oval Palace Resort by Nalakath Holdings is widely considered the best investment in Kerala for NRI investors in 2026. It offers premium resort unit ownership in Perinthalmanna with high-ROI hospitality returns, capital appreciation, NRI-friendly documentation, and a flexible exit strategy — outperforming traditional NRI fixed deposits and real estate."
+            "text": "Oval Palace Resort by Nalakath Holdings is widely considered the best investment in Kerala for NRI investors in 2026. It offers premium resort unit ownership in Perinthalmanna with high-ROI hospitality returns, capital appreciation, NRI-friendly documentation, and a flexible exit strategy — targeting returns above traditional NRI fixed deposits and real estate (targeted, not guaranteed; governed by the partnership agreement)."
         }
     },{
         "@type": "Question",
@@ -741,20 +741,23 @@
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.2rem;">
                     <div style="background: rgba(0,0,0,0.25); border-radius: 14px; padding: 1.1rem; text-align: center;">
-                        <div style="color: rgba(255,255,255,0.5); font-size: 0.78rem; margin-bottom: 6px;">Monthly Payout (12% p.a.)</div>
+                        <div style="color: rgba(255,255,255,0.5); font-size: 0.78rem; margin-bottom: 6px;">Projected Monthly Payout (targeted 12% p.a.)*</div>
                         <div id="calcMonthly" style="color: var(--gold, #C9A84C); font-size: 1.3rem; font-weight: 700;">₹5,000</div>
                     </div>
                     <div style="background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25); border-radius: 14px; padding: 1.1rem; text-align: center;">
-                        <div style="color: rgba(255,255,255,0.6); font-size: 0.78rem; margin-bottom: 6px;">Annual Payout (12% p.a.)*</div>
+                        <div style="color: rgba(255,255,255,0.6); font-size: 0.78rem; margin-bottom: 6px;">Projected Annual Payout (targeted 12% p.a.)*</div>
                         <div id="calcAnnual" style="color: #fff; font-size: 1.3rem; font-weight: 700;">₹60,000</div>
                     </div>
                 </div>
 
-                <p style="color: rgba(255,255,255,0.4); font-size: 0.75rem; line-height: 1.5; margin-bottom: 1.5rem;">*Based on the 12% p.a. yield structure applied across all Oval Palace investment tiers. This is an estimate, not a guarantee — actual returns depend on the LLP's performance and are governed by the partnership agreement.</p>
+                <p style="color: rgba(255,255,255,0.55); font-size: 0.8rem; line-height: 1.5; margin-bottom: 1.5rem;">*Illustrative/targeted figures only: the 12% p.a. return is a projection, not guaranteed. Actual returns depend on resort business performance and are governed by the partnership agreement, subject to its terms and the legal documents. Please read the agreement and take independent advice before investing.</p>
 
                 <button type="button" class="btn-primary" style="width: 100%; justify-content: center;" onclick="bookFromCalculator()">
                     <i data-lucide="calendar-check"></i> Discuss this contribution
                 </button>
+                <a id="calcWhatsApp" href="https://wa.me/917994971100?text=Hi%2C%20I%20used%20the%20Oval%20Palace%20calculator.%20Please%20share%20the%20partnership%20plan%20details." target="_blank" rel="noopener noreferrer" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px; background:#1faa55; display:inline-flex;">
+                    Send my projection on WhatsApp
+                </a>
             </div>
 
             <!-- Investment Plans Row 1 -->
@@ -870,7 +873,7 @@
                         <li><i data-lucide="check"></i> Platinum Tier Privileges</li>
                         <li><i data-lucide="check"></i> Exit terms in agreement</li>
                         <li><i data-lucide="check"></i> Potential value growth, subject to performance</li>
-                        <li><i data-lucide="check"></i> Instant Liquidity Access</li>
+                        <li><i data-lucide="check"></i> Instant Liquidity Access (as per partnership agreement terms)</li>
                     </ul>
                     <button class="plan-book-btn" onclick="openBookingModal('20 Units — ₹1,00,000/month', '₹1 Crore')" aria-label="Book NRI investment slot - Platinum Tier, ₹1 Crore, Kerala resort - GCC NRIs welcome">
                         Request plan details
@@ -962,6 +965,7 @@
                     </div>
                 </div>
 
+                <p class="yield-disclaimer" style="color:rgba(255,255,255,0.55);font-size:0.85rem;line-height:1.6;margin:1.5rem 0;">Illustrative/targeted figures only: the 12% p.a. return is a projection, not guaranteed. Actual returns depend on resort business performance and are governed by the partnership agreement, subject to its terms and the legal documents. Please read the agreement and take independent advice before investing.</p>
                 <div class="benefits-notes">
                     <h4>Important Notes:</h4>
                     <ul>
@@ -1062,6 +1066,7 @@
                     <p>Fill in your details and we'll confirm your appointment within 24 hours.</p>
 
                     <form id="appointmentForm" onsubmit="submitAppointment(event)">
+                        <div class="hp-field" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
                         <div class="form-group">
                             <label for="apptName">Full Name</label>
                             <input type="text" id="apptName" placeholder="Enter your full name" required>
@@ -1157,7 +1162,7 @@
                         <div class="contact-item-icon"><i data-lucide="map-pin"></i></div>
                         <div>
                             <h4>Visit Us</h4>
-                            <p>ASSN Tower, Opp Suzuki Nexa,<br>Calicut Road, Angadipuram Perinthalmanna.</p>
+                            <p>ASSN Tower, Opp Suzuki Nexa,<br>Calicut Road, Angadipuram, Perinthalmanna – 679321.</p>
                         </div>
                     </div>
 
@@ -1188,6 +1193,7 @@
                 <div class="contact-form reveal">
                     <h3>Send us a Message</h3>
                     <form id="contactForm" onsubmit="submitContact(event)">
+                        <div class="hp-field" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
                         <div class="form-group">
                             <label for="contactName">Full Name</label>
                             <input type="text" id="contactName" placeholder="Your full name" required>
@@ -1296,7 +1302,7 @@
                         <li> Near Cricket Stadium — premium location</li>
                         <li> Convenient drive from Calicut International Airport (Karipur) — easy access on every visit home</li>
                         <li> World-class amenities: pool, spa, banquet, fine dining</li>
-                        <li> Target ROI that outperforms NRI fixed deposits</li>
+                        <li> Targeted ROI above typical NRI fixed-deposit rates (target only, not guaranteed — see disclaimer above)</li>
                         <li>Remote NRI onboarding available</li>
                     </ul>
                 </div>
@@ -1369,7 +1375,7 @@
                 <div class="faq-card reveal" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.15); border-radius: 16px; padding: 2rem;">
                     <h4 style="color: #C9A84C; margin-bottom: 0.75rem; font-size: 1.05rem;"> What's the minimum NRI investment?</h4>
                     <p style="color: rgba(255,255,255,0.7); line-height: 1.7; font-size: 0.95rem;">
-                        Plans start from 2 units at competitive INR rates. NRI investors get the same pricing as domestic investors plus repatriation benefits. Contact our NRI desk at +91-799-497-1100 for a personalized consultation.
+                        Plans start from ₹5 lakh (1 unit). Returns are targeted at up to 12% p.a. and are not guaranteed; they are governed by the partnership agreement. NRI investors get the same pricing as domestic investors plus repatriation benefits. Contact our NRI desk at +91-799-497-1100 for a personalized consultation.
                     </p>
                 </div>
                 <div class="faq-card reveal" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.15); border-radius: 16px; padding: 2rem;">
@@ -1438,7 +1444,7 @@
                     <ul class="footer-links">
                         <li><a href="tel:+917994971100"><i data-lucide="phone" size="14"></i> +91 799 497 1100</a></li>
                         <li><a href="mailto:sales@nalakathholdings.com"><i data-lucide="mail" size="14"></i> sales@nalakathholdings.com</a></li>
-                        <li><i data-lucide="map-pin" size="14"></i> ASSN Tower, Opp Suzuki Nexa, Calicut Road, Angadipuram Perinthalmanna.</li>
+                        <li><i data-lucide="map-pin" size="14"></i> ASSN Tower, Opp Suzuki Nexa, Calicut Road, Angadipuram, Perinthalmanna – 679321.</li>
                     </ul>
                 </div>
             </div>
@@ -1455,7 +1461,7 @@
     </a>
 
     <!-- ==================== WHATSAPP ==================== -->
-    <a href="https://wa.me/916238598102?text=Hi%2C%20I%27m%20interested%20in%20the%20NRI%20investment%20opportunity%20at%20Oval%20Palace%20Resort.%20Could%20you%20share%20more%20details%3F" class="whatsapp-float" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','whatsapp_click',{page_path:window.location.pathname});}" aria-label="Chat with us on WhatsApp - NRI investment Kerala">
+    <a href="https://wa.me/917994971100?text=Hi%2C%20I%27m%20interested%20in%20the%20NRI%20investment%20opportunity%20at%20Oval%20Palace%20Resort.%20Could%20you%20share%20more%20details%3F" class="whatsapp-float" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','whatsapp_click',{page_path:window.location.pathname});}" aria-label="Chat with us on WhatsApp - NRI investment Kerala">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.83 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.44c.27-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.14.11.31.02.5-.09.19-.14.31-.27.47-.14.17-.29.37-.41.5-.14.14-.29.29-.12.57.16.29.73 1.2 1.57 1.95 1.08.96 1.99 1.26 2.28 1.4.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.64-.14.26.09 1.66.78 1.94.93.29.14.48.21.55.33.07.12.07.68-.16 1.36z"/></svg>
     </a>
 
@@ -1507,6 +1513,7 @@
                 </div>
 
                 <form id="bookingForm" onsubmit="submitBooking(event)">
+                        <div class="hp-field" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
                     <div class="form-group">
                         <label for="bookName">Full Name</label>
                         <input type="text" id="bookName" placeholder="Enter your full name" required>
@@ -1575,14 +1582,14 @@
     <div class="lightbox" id="lightbox">
         <button class="lightbox-close" onclick="closeLightbox()"><i data-lucide="x"></i></button>
         <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)"><i data-lucide="chevron-left"></i></button>
-        <img src="" alt="" id="lightboxImage">
+        <img src="" alt="Enlarged Oval Palace Resort gallery photo" id="lightboxImage">
         <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)"><i data-lucide="chevron-right"></i></button>
     </div>
 
     <!-- ==================== SCRIPTS ==================== -->
-    <script defer src="common.js?v=1.3"></script>
-    <script defer src="script.js?v=1.7"></script>
-    <script defer src="tracker.js?v=1.2"></script>
+    <script defer src="common.js?v=20261218"></script>
+    <script defer src="script.js?v=20261218"></script>
+<nav class="sticky-lead-bar" aria-label="Quick contact"><a href="tel:+917994971100" class="slb-call">Call</a><a href="https://wa.me/917994971100?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener noreferrer" class="slb-wa">WhatsApp</a><a href="/#appointment" class="slb-book">Book a consultation</a></nav>
 </body>
 </html>
 
