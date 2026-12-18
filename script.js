@@ -390,15 +390,55 @@ function subscribeNewsletter() {
 // Get your FREE key at: https://web3forms.com (enter your email → get key)
 const WEB3FORMS_KEY = 'b5673e55-45d0-487d-a14a-ea76fb64b770';
 
+
 /**
- * Central lead handler: saves to localStorage AND emails via Web3Forms.
+ * Lead delivery: try the server-side endpoint first (api/lead.js forwards
+ * to LEAD_WEBHOOK_URL when Mishel configures it in Vercel). If the endpoint
+ * is not configured (501) or unreachable, fall back to Web3Forms email.
+ * Either path fires GA4 generate_lead exactly once on success.
+ */
+async function saveLead(name, email, phone, source, extra = {}) {
+    try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4000);
+        const res = await fetch('/api/lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({ name, email, phone, source, extra, ...getAttribution() })
+        });
+        clearTimeout(timer);
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.stored) {
+            if (typeof gtag === 'function') {
+                gtag('event', 'generate_lead', {
+                    lead_source: source,
+                    page_path: window.location.pathname,
+                    delivery_status: 'success',
+                    delivery_channel: 'api_lead'
+                });
+            }
+            // Keep the local copy too, matching previous behaviour.
+            try {
+                let leads = JSON.parse(localStorage.getItem('ovalPalace_leads') || '[]');
+                leads.push({ name, email, phone, source, ...extra, timestamp: new Date().toISOString() });
+                localStorage.setItem('ovalPalace_leads', JSON.stringify(leads));
+            } catch (e) {}
+            return true;
+        }
+    } catch (e) { /* fall through to Web3Forms */ }
+    return saveLeadViaWeb3Forms(name, email, phone, source, extra);
+}
+
+/**
+ * Central lead handler (Web3Forms fallback): saves to localStorage AND emails via Web3Forms.
  * @param {string} name - Lead name
  * @param {string} email - Lead email
  * @param {string} phone - Lead phone
  * @param {string} source - Source (chatbot, contact-form, appointment, slot-booking, newsletter)
  * @param {object} extra - Extra data fields (optional)
  */
-function saveLead(name, email, phone, source, extra = {}) {
+function saveLeadViaWeb3Forms(name, email, phone, source, extra = {}) {
     extra = { ...getAttribution(), ...extra };
     const timestamp = new Date().toISOString();
     const readableTime = new Date().toLocaleString('en-IN', {
