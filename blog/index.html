@@ -48,7 +48,7 @@
     <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.js"></script>
     
     <!-- Styles -->
-    <link rel="stylesheet" href="../styles.css?v=20261218-2">
+    <link rel="stylesheet" href="../styles.css?v=20261218-3">
     <link rel="stylesheet" href="../pages.css?v=1.2">
     
     <!-- BreadcrumbList Schema -->
@@ -163,7 +163,7 @@
                 <li><a href="/testimonials">Testimonials</a></li>
                 <li><a href="/events">Events</a></li>
                 <li><a href="/blog" class="active">Blog</a></li>
-                <li><a href="../index.html#investment" class="nav-cta">Request Invitation</a></li>
+                <li><a href="/#investment" class="nav-cta">Request Invitation</a></li>
             </ul>
             <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
                 <span></span><span></span><span></span>
@@ -182,9 +182,9 @@
             <li><a href="/testimonials" onclick="closeMobileMenu()">Testimonials</a></li>
             <li><a href="/events" onclick="closeMobileMenu()">Events</a></li>
             <li><a href="/blog" onclick="closeMobileMenu()">Blog</a></li>
-            <li><a href="../index.html#contact" onclick="closeMobileMenu()">Contact</a></li>
+            <li><a href="/#contact" onclick="closeMobileMenu()">Contact</a></li>
         </ul>
-        <a href="../index.html#investment" class="nav-cta" onclick="closeMobileMenu()">Request Invitation</a>
+        <a href="/#investment" class="nav-cta" onclick="closeMobileMenu()">Request Invitation</a>
     </div>
     
     <!-- Hero -->
@@ -408,7 +408,7 @@
         <div class="container">
             <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 15px;">Ready to Make Your <span class="gold-gradient-text">Best Investment</span> in Kerala?</h2>
             <p style="color: rgba(255,255,255,0.7); max-width: 550px; margin: 0 auto 30px;">Join 100+ NRI investors who have chosen Oval Palace Resort. Speak with our investment team today.</p>
-            <a href="../index.html#investment" class="btn-primary"><i data-lucide="mail"></i> Request an Invitation</a> <a href="/#appointment" class="btn-primary" style="margin-left:8px;">Book a consultation</a>
+            <a href="/#investment" class="btn-primary"><i data-lucide="mail"></i> Request an Invitation</a> <a href="/#appointment" class="btn-primary" style="margin-left:8px;">Book a consultation</a>
         </div>
     </section>
     
@@ -447,9 +447,29 @@
     </section>
     
     <!-- Footer -->
-    <div class="wa-cta-block"><h2>Questions? Talk to the Oval Palace team</h2><p>Message us on WhatsApp at +91 79949 71100 and we will reply with the partnership plan details, current unit availability and the next steps. Prefer to talk? Call the same number, Monday to Saturday, 9:00 AM to 6:00 PM IST.</p><p><a class="wa-cta-btn" href="https://wa.me/917994971100?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort.%20Please%20share%20details." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a> <a class="wa-cta-btn wa-cta-call" href="tel:+917994971100">Call +91 79949 71100</a></p></div>
+    <section class="enquiry-section" aria-label="Send an enquiry">
+<div class="enquiry-card">
+<h2>Ask about Oval Palace</h2>
+<p>Reading the guides and want the actual numbers for your situation? Send a short enquiry and the team will reply with the partnership plan details and next steps. No obligation.</p>
+<form class="enquiry-form" onsubmit="submitEnquiry(event)" data-source="blog-index">
+<div class="hp-field" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="fbclid">
+<div class="enquiry-grid">
+<div class="form-group"><label for="enqName-blog-index">Your name</label><input type="text" id="enqName-blog-index" name="name" placeholder="Your full name" required autocomplete="name"></div>
+<div class="form-group"><label for="enqPhone-blog-index">Phone / WhatsApp</label><input type="tel" id="enqPhone-blog-index" name="phone" placeholder="+91 or Gulf number" required autocomplete="tel"></div>
+<div class="form-group"><label for="enqProject-blog-index">I am interested in</label><select id="enqProject-blog-index" name="project"><option value="Oval Palace Resort partnership">Oval Palace Resort partnership</option><option value="Site visit">Site visit</option><option value="Construction update">Construction update</option><option value="Investor event">Investor event</option><option value="General question">General question</option></select></div>
+<div class="form-group"><label for="enqMessage-blog-index">Message</label><input type="text" id="enqMessage-blog-index" name="message" placeholder="What would you like to know?"></div>
+</div>
+<button type="submit" class="btn-primary enquiry-submit">Send enquiry</button>
+<p class="enquiry-alt">Prefer WhatsApp? <a href="https://wa.me/917994971100?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort.%20Please%20share%20details." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a> or call <a href="tel:+917994971100">+91 79949 71100</a>, Monday to Saturday, 9:00 AM to 6:00 PM IST.</p>
+<p class="enquiry-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+<div class="wa-cta-block"><h2>Questions? Talk to the Oval Palace team</h2><p>Message us on WhatsApp at +91 79949 71100 and we will reply with the partnership plan details, current unit availability and the next steps. Prefer to talk? Call the same number, Monday to Saturday, 9:00 AM to 6:00 PM IST.</p><p><a class="wa-cta-btn" href="https://wa.me/917994971100?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort.%20Please%20share%20details." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a> <a class="wa-cta-btn wa-cta-call" href="tel:+917994971100">Call +91 79949 71100</a></p></div>
     <footer style="padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.05); text-align: center;">
         <div class="container">
+            <p style="color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.7;"><strong>Oval Palace Resort by Nalakath Holdings</strong> &middot; ASSN Tower, Opp. Suzuki Nexa, Calicut Road, Angadipuram, Perinthalmanna, Malappuram, Kerala – 679321<br>Call or WhatsApp <a href="tel:+917994971100" style="color: rgba(255,255,255,0.85);">+91 79949 71100</a> &middot; Monday to Saturday, 9:00 AM to 6:00 PM IST</p>
             <p style="color: rgba(255,255,255,0.4); font-size: 0.85rem;">
                 &copy; 2026 Nalakath Holdings LLP. All rights reserved. | 
                 <a href="/" style="color: rgba(255,255,255,0.4);">Oval Palace Resort</a> | 
@@ -458,7 +478,7 @@
         </div>
     </footer>
     
-    <script defer src="../common.js?v=20261218-2"></script>
+    <script defer src="../common.js?v=20261218-3"></script>
     <script defer src="../script.js?v=20261218-2"></script>
     <!-- ==================== WHATSAPP ==================== -->
     <a href="https://wa.me/917994971100?text=Hi%2C%20I%27m%20interested%20in%20the%20NRI%20investment%20opportunity%20at%20Oval%20Palace%20Resort.%20Could%20you%20share%20more%20details%3F" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp - NRI investment Kerala">

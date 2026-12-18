@@ -320,3 +320,123 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+// ---- Compact enquiry form (blog index / construction / events, 2026-12-18) ----
+// Same delivery contract as script.js saveLead(): POST /api/lead first
+// (server copy once LEAD_WEBHOOK_URL is set), Web3Forms email fallback,
+// GA4 generate_lead exactly once on success. Lives in common.js because
+// construction/events do not load script.js.
+(function () {
+    var WEB3FORMS_KEY = 'b5673e55-45d0-487d-a14a-ea76fb64b770'; // same public key as script.js
+    var ATTR_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+
+    function attribution() {
+        var stored = {};
+        try { stored = JSON.parse(localStorage.getItem('ovalPalace_attribution') || '{}'); } catch (e) {}
+        var params = new URLSearchParams(window.location.search);
+        var changed = false;
+        ATTR_KEYS.forEach(function (k) {
+            var v = params.get(k);
+            if (v && !stored[k]) { stored[k] = v; changed = true; }
+        });
+        if (changed) { try { localStorage.setItem('ovalPalace_attribution', JSON.stringify(stored)); } catch (e) {} }
+        stored.page_url = window.location.href;
+        stored.referrer = document.referrer || '';
+        return stored;
+    }
+
+    // Fill hidden UTM fields so attribution is visible in the form itself.
+    document.addEventListener('DOMContentLoaded', function () {
+        var attr = attribution();
+        document.querySelectorAll('.enquiry-form').forEach(function (form) {
+            ATTR_KEYS.forEach(function (k) {
+                var input = form.querySelector('input[name="' + k + '"]');
+                if (input && attr[k]) input.value = attr[k];
+            });
+        });
+    });
+
+    function fireLead(source, channel) {
+        if (typeof gtag === 'function') {
+            gtag('event', 'generate_lead', {
+                lead_source: source,
+                page_path: window.location.pathname,
+                delivery_status: 'success',
+                delivery_channel: channel
+            });
+        }
+    }
+
+    window.submitEnquiry = async function (event) {
+        event.preventDefault();
+        var form = event.target;
+        var hp = form.querySelector('input[name="company_website"]');
+        if (hp && hp.value.trim() !== '') return; // honeypot: silent drop
+        var source = 'enquiry-' + (form.getAttribute('data-source') || 'page');
+        var data = {
+            name: (form.querySelector('[name="name"]') || {}).value || '',
+            phone: (form.querySelector('[name="phone"]') || {}).value || '',
+            project: (form.querySelector('[name="project"]') || {}).value || '',
+            message: (form.querySelector('[name="message"]') || {}).value || ''
+        };
+        var status = form.querySelector('.enquiry-status');
+        var button = form.querySelector('.enquiry-submit');
+        if (button) button.disabled = true;
+        if (status) status.textContent = 'Sending…';
+        var attr = attribution();
+        var extra = { Project: data.project, Message: data.message || 'None' };
+        var delivered = false;
+        try {
+            var controller = new AbortController();
+            var timer = setTimeout(function () { controller.abort(); }, 4000);
+            var res = await fetch('/api/lead', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                signal: controller.signal,
+                body: JSON.stringify(Object.assign(
+                    { name: data.name, email: '', phone: data.phone, source: source, extra: extra }, attr))
+            });
+            clearTimeout(timer);
+            var body = await res.json().catch(function () { return {}; });
+            if (res.ok && body.stored) { delivered = true; fireLead(source, 'api_lead'); }
+        } catch (e) { /* fall through to Web3Forms */ }
+        if (!delivered) {
+            try {
+                var lines = ['--- NEW ENQUIRY from Oval Palace Resort ---', '',
+                    'Source: ' + source, 'Name: ' + data.name, 'Phone: ' + data.phone,
+                    'Project: ' + data.project, 'Message: ' + (data.message || 'None')];
+                ATTR_KEYS.concat(['page_url', 'referrer']).forEach(function (k) {
+                    if (attr[k]) lines.push(k + ': ' + attr[k]);
+                });
+                var payload = {
+                    access_key: WEB3FORMS_KEY,
+                    subject: 'New enquiry (' + source + ') — Oval Palace Resort',
+                    from_name: 'Oval Palace Resort',
+                    name: data.name,
+                    phone: data.phone,
+                    source: source,
+                    message: lines.join('\n')
+                };
+                var wres = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                var wbody = await wres.json().catch(function () { return {}; });
+                if (wbody.success) { delivered = true; fireLead(source, 'web3forms'); }
+            } catch (e) { /* handled below */ }
+        }
+        try {
+            var leads = JSON.parse(localStorage.getItem('ovalPalace_leads') || '[]');
+            leads.push(Object.assign({ name: data.name, phone: data.phone, source: source, timestamp: new Date().toISOString() }, extra));
+            localStorage.setItem('ovalPalace_leads', JSON.stringify(leads));
+        } catch (e) {}
+        if (status) {
+            status.textContent = delivered
+                ? 'Thank you — your enquiry is with the team. We reply Monday to Saturday, 9:00 AM to 6:00 PM IST. For anything urgent, WhatsApp +91 79949 71100.'
+                : 'Sorry, that did not go through. Please WhatsApp us on +91 79949 71100 instead.';
+        }
+        if (delivered) form.reset();
+        if (button) button.disabled = false;
+    };
+})();

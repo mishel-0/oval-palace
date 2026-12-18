@@ -66,7 +66,7 @@
     <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.js"></script>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css?v=20261218-2">
+    <link rel="stylesheet" href="styles.css?v=20261218-3">
     <link rel="stylesheet" href="pages.css?v=1.2">
     
     <style>
@@ -494,12 +494,12 @@
                 <li><a href="/about">About</a></li>
                 <li><a href="/resort-overview">Resort Overview</a></li>
                 <li><a href="/construction" class="active">Construction Phase</a></li>
-                <li><a href="index.html#investment">Investment</a></li>
+                <li><a href="/#investment">Investment</a></li>
                 <li><a href="/testimonials">Testimonials</a></li>
                 <li><a href="/events">Events</a></li>
                 <li><a href="/blog">Blog</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-                <li><a href="index.html#investment" class="nav-cta">Invest Now</a></li>
+                <li><a href="/#contact">Contact</a></li>
+                <li><a href="/#investment" class="nav-cta">Invest Now</a></li>
             </ul>
 
             <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
@@ -518,13 +518,13 @@
             <li><a href="/about" onclick="closeMobileMenu()">About</a></li>
             <li><a href="/resort-overview" onclick="closeMobileMenu()">Resort Overview</a></li>
             <li><a href="/construction" onclick="closeMobileMenu()">Construction Phase</a></li>
-            <li><a href="index.html#investment" onclick="closeMobileMenu()">Investment</a></li>
+            <li><a href="/#investment" onclick="closeMobileMenu()">Investment</a></li>
             <li><a href="/testimonials" onclick="closeMobileMenu()">Testimonials</a></li>
             <li><a href="/events" onclick="closeMobileMenu()">Events</a></li>
             <li><a href="/blog" onclick="closeMobileMenu()">Blog</a></li>
-            <li><a href="index.html#contact" onclick="closeMobileMenu()">Contact</a></li>
+            <li><a href="/#contact" onclick="closeMobileMenu()">Contact</a></li>
         </ul>
-        <a href="index.html#investment" class="nav-cta" onclick="closeMobileMenu()">Invest Now</a>
+        <a href="/#investment" class="nav-cta" onclick="closeMobileMenu()">Invest Now</a>
     </div>
 
     <!-- ==================== PAGE HERO ==================== -->
@@ -627,6 +627,25 @@
 <p>Partners are welcome to verify progress directly. Visit the project office at ASSN Tower, Opp. Suzuki Nexa, Calicut Road, Angadipuram, Perinthalmanna – 679321, Monday to Saturday, 9:00 AM to 6:00 PM, and ask the team to walk you through the current phase and the photo diary on this page. If you are in the Gulf, message us on WhatsApp at +91 79949 71100 and ask for the latest construction update; we would rather answer a hard question than have you guess. Before investing anywhere, read our <a href="/blog/nri-investment-mistakes-to-avoid-kerala">guide to NRI investment mistakes</a> and the <a href="/blog/hospitality-investment-kerala-nri-guide">hospitality investment guide</a>.</p>
 <p>Units start from ₹5 lakh (1 unit). The targeted return is up to 12% p.a. — a projection, not a guarantee — governed by the partnership agreement. If you want the current unit availability and agreement terms, talk to the team before deciding.</p>
 </div></section>
+<section class="enquiry-section" aria-label="Send an enquiry">
+<div class="enquiry-card">
+<h2>Ask about construction progress</h2>
+<p>Want the latest phase update, a site visit, or the partnership terms explained plainly? Send a short enquiry and the team will reply. No obligation.</p>
+<form class="enquiry-form" onsubmit="submitEnquiry(event)" data-source="construction">
+<div class="hp-field" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="fbclid">
+<div class="enquiry-grid">
+<div class="form-group"><label for="enqName-construction">Your name</label><input type="text" id="enqName-construction" name="name" placeholder="Your full name" required autocomplete="name"></div>
+<div class="form-group"><label for="enqPhone-construction">Phone / WhatsApp</label><input type="tel" id="enqPhone-construction" name="phone" placeholder="+91 or Gulf number" required autocomplete="tel"></div>
+<div class="form-group"><label for="enqProject-construction">I am interested in</label><select id="enqProject-construction" name="project"><option value="Oval Palace Resort partnership">Oval Palace Resort partnership</option><option value="Site visit">Site visit</option><option value="Construction update">Construction update</option><option value="Investor event">Investor event</option><option value="General question">General question</option></select></div>
+<div class="form-group"><label for="enqMessage-construction">Message</label><input type="text" id="enqMessage-construction" name="message" placeholder="What would you like to know?"></div>
+</div>
+<button type="submit" class="btn-primary enquiry-submit">Send enquiry</button>
+<p class="enquiry-alt">Prefer WhatsApp? <a href="https://wa.me/917994971100?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort.%20Please%20share%20details." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a> or call <a href="tel:+917994971100">+91 79949 71100</a>, Monday to Saturday, 9:00 AM to 6:00 PM IST.</p>
+<p class="enquiry-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
 <div class="wa-cta-block"><h2>Questions? Talk to the Oval Palace team</h2><p>Message us on WhatsApp at +91 79949 71100 and we will reply with the partnership plan details, current unit availability and the next steps. Prefer to talk? Call the same number, Monday to Saturday, 9:00 AM to 6:00 PM IST.</p><p><a class="wa-cta-btn" href="https://wa.me/917994971100?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort.%20Please%20share%20details." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a> <a class="wa-cta-btn wa-cta-call" href="tel:+917994971100">Call +91 79949 71100</a></p></div>
     <footer class="footer">
         <div class="container">
@@ -664,6 +683,7 @@
                     <ul class="footer-links">
                         <li><a href="tel:+917994971100">+91 799 497 1100</a></li>
                         <li><a href="mailto:sales@nalakathholdings.com">sales@nalakathholdings.com</a></li>
+                        <li>ASSN Tower, Opp. Suzuki Nexa, Calicut Road, Angadipuram, Perinthalmanna – 679321</li>
                     </ul>
                     <div class="contact-socials" style="margin-top: 20px; display: flex; gap: 15px;">
                         <a href="https://www.facebook.com/OvalPalaceResort/" class="social-link" target="_blank" aria-label="Oval Palace on Facebook"><i data-lucide="facebook"></i></a>
@@ -680,7 +700,7 @@
         </div>
     </footer>
 
-    <script defer src="common.js?v=20261218-2"></script>
+    <script defer src="common.js?v=20261218-3"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Load Phase 1 by default

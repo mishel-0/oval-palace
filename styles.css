@@ -3907,3 +3907,24 @@ a {
 .seo-content-section h3{font-family:'Playfair Display',serif;margin:24px 0 10px}
 .seo-content-section a{color:var(--text-gold,#C9A84C)}
 .disc-inline{font-size:.88em;opacity:.75}
+
+/* A3: hero img, nav phone, NAP footer, enquiry form (2026-12-18) */
+.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.nav-phone{color:var(--text-gold,#C9A84C);font-weight:600;white-space:nowrap}
+@media (max-width:1100px){.nav-phone{display:none}}
+.nap-footer{padding:32px 0;border-top:1px solid rgba(255,255,255,.08);text-align:center}
+.nap-footer p{color:rgba(255,255,255,.65);font-size:.9rem;line-height:1.7;margin:4px 0}
+.nap-footer a{color:var(--text-gold,#C9A84C);text-decoration:none}
+.enquiry-section{max-width:860px;margin:40px auto;padding:0 20px}
+.enquiry-card{padding:28px 24px;border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.06);border-radius:16px}
+.enquiry-card h2{font-family:'Playfair Display',serif;margin-bottom:12px;text-align:center}
+.enquiry-card>p{margin-bottom:20px;line-height:1.6;text-align:center}
+.enquiry-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.enquiry-grid{grid-template-columns:1fr}}
+.enquiry-form .form-group label{display:block;margin-bottom:6px;font-size:.9rem}
+.enquiry-form input,.enquiry-form select{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);color:inherit;font:inherit}
+.enquiry-submit{margin-top:18px;width:100%;justify-content:center}
+.enquiry-alt{text-align:center;margin-top:14px;font-size:.92rem;line-height:1.6}
+.enquiry-alt a{color:var(--text-gold,#C9A84C)}
+.enquiry-status{text-align:center;margin-top:10px;min-height:1.2em}
+.hp-field{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}

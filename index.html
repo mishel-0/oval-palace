@@ -74,7 +74,7 @@
     <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.js"></script>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css?v=20261218-2">
+    <link rel="stylesheet" href="styles.css?v=20261218-3">
 
     <!-- Schema Markup -->
     <!-- Resort Schema -->
@@ -164,7 +164,8 @@
         "telephone": "+91-799-497-1100",
         "contactType": "Customer Service",
         "areaServed": "IN",
-        "availableLanguage": ["English","Hindi","Malayalam"]
+        "availableLanguage": ["English","Hindi","Malayalam"],
+        "hoursAvailable": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "18:00"}
     },{
         "@type": "ContactPoint",
         "telephone": "+91-799-497-1100",
@@ -329,7 +330,7 @@
         "name": "Where is the best Kerala real estate investment for NRIs right now?",
         "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on your goal. Kochi offers the strongest resale liquidity, Trivandrum offers government-anchored stability, and Thrissur has a rising hospitality economy. For NRIs seeking ongoing income alongside appreciation rather than appreciation alone, Oval Palace Resort's hospitality investment in the Malabar region is structured to target 12% annual returns through resort operations, not just resale value."
+            "text": "It depends on your goal. Kochi offers the strongest resale liquidity, Trivandrum offers government-anchored stability, and Thrissur has a rising hospitality economy. For NRIs seeking ongoing income alongside appreciation rather than appreciation alone, Oval Palace Resort's hospitality investment in the Malabar region is structured to target 12% annual returns through resort operations, not just resale value. That 12% is a target and a projection, not a guarantee; actual returns depend on resort business performance and are governed by the partnership agreement."
         }
     }]
 }
@@ -401,6 +402,7 @@
                 <li><a href="/events">Events</a></li>
                 <li><a href="/blog">Blog</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li><a href="tel:+917994971100" class="nav-phone">+91 79949 71100</a></li>
                 <li><a href="#investment" class="nav-cta">Request Invitation</a></li>
             </ul>
             
@@ -432,7 +434,7 @@
     <!-- ==================== HERO SECTION ==================== -->
     <section class="hero" id="hero">
         <div class="hero-slideshow" id="heroSlideshow">
-            <div class="hero-slide active" style="background-image: url('images/hero-1.webp')"></div>
+            <div class="hero-slide active"><img src="images/hero-1.webp" alt="Oval Palace Resort, Perinthalmanna, Kerala" loading="eager" fetchpriority="high" width="1550" height="1080" decoding="async"></div>
             <div class="hero-slide" style="background-image: url('images/hero-2.webp')"></div>
             <div class="hero-slide" style="background-image: url('images/hero-3.webp')"></div>
             <div class="hero-slide" style="background-image: url('images/hero-4.webp')"></div>
@@ -1147,7 +1149,7 @@
                         <div>
                             <h3>Call Us</h3>
                             <p>
-                                <a href="tel:+917994971100">+91 799 497 1100</a>
+                                <a href="tel:+917994971100">+91 79949 71100</a>
                             </p>
                         </div>
                     </div>
@@ -1399,7 +1401,7 @@
                 <div class="faq-card reveal" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.15); border-radius: 16px; padding: 2rem;">
                     <h3 style="color: #C9A84C; margin-bottom: 0.75rem; font-size: 1.05rem;"> Where is the best Kerala real estate investment for NRIs right now?</h3>
                     <p style="color: rgba(255,255,255,0.7); line-height: 1.7; font-size: 0.95rem;">
-                        It depends on your goal — see our full <a href="/blog/kerala-real-estate-investment-best-places-2026" style="color: #C9A84C;">Kerala real estate investment guide comparing Kochi, Trivandrum, Thrissur, Kozhikode and Malabar</a>. For NRIs seeking income alongside appreciation rather than appreciation alone, Oval Palace Resort's hospitality investment in the Malabar region is structured to target 12% annual returns through resort operations, not just resale value.
+                        It depends on your goal — see our full <a href="/blog/kerala-real-estate-investment-best-places-2026" style="color: #C9A84C;">Kerala real estate investment guide comparing Kochi, Trivandrum, Thrissur, Kozhikode and Malabar</a>. For NRIs seeking income alongside appreciation rather than appreciation alone, Oval Palace Resort's hospitality investment in the Malabar region is structured to target 12% annual returns through resort operations, not just resale value. That 12% is a target and a projection, not a guarantee: actual returns depend on resort business performance and are governed by the partnership agreement, subject to its terms and the legal documents.
                     </p>
                 </div>
             </div>
@@ -1437,7 +1439,7 @@
                 <div>
                     <h3>Contact</h3>
                     <ul class="footer-links">
-                        <li><a href="tel:+917994971100"><i data-lucide="phone" size="14"></i> +91 799 497 1100</a></li>
+                        <li><a href="tel:+917994971100"><i data-lucide="phone" size="14"></i> +91 79949 71100</a></li>
                         <li><a href="mailto:sales@nalakathholdings.com"><i data-lucide="mail" size="14"></i> sales@nalakathholdings.com</a></li>
                         <li><i data-lucide="map-pin" size="14"></i> ASSN Tower, Opp Suzuki Nexa, Calicut Road, Angadipuram, Perinthalmanna – 679321.</li>
                     </ul>
@@ -1579,7 +1581,7 @@
     </div>
 
     <!-- ==================== SCRIPTS ==================== -->
-    <script defer src="common.js?v=20261218-2"></script>
+    <script defer src="common.js?v=20261218-3"></script>
     <script defer src="script.js?v=20261218-2"></script>
 <nav class="sticky-lead-bar" aria-label="Quick contact"><a href="tel:+917994971100" class="slb-call">Call</a><a href="https://wa.me/917994971100?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener noreferrer" class="slb-wa">WhatsApp</a><a href="/#appointment" class="slb-book">Book a consultation</a></nav>
 </body>
