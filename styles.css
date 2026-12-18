@@ -1071,7 +1071,7 @@ button {
     flex-shrink: 0;
 }
 
-.about-feature h4 {
+.about-feature h4, .about-feature h3, .about-feature h2 {
     font-size: 0.9rem;
     font-weight: 600;
     margin-bottom: 4px;
@@ -1922,7 +1922,7 @@ button {
     border-top: 1px solid var(--border-subtle);
 }
 
-.time-slots h4 {
+.time-slots h4, .time-slots h3, .time-slots h2 {
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--text-primary);
@@ -2265,7 +2265,7 @@ button {
     flex-shrink: 0;
 }
 
-.contact-item h4 {
+.contact-item h4, .contact-item h3, .contact-item h2 {
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--text-primary);
@@ -2355,7 +2355,7 @@ button {
     margin-bottom: 24px;
 }
 
-.footer h4 {
+.footer h4, .footer h3, .footer h2 {
     font-family: 'Playfair Display', serif;
     font-size: 1rem;
     font-weight: 600;
@@ -2934,7 +2934,7 @@ button {
     font-size: 1.4rem;
 }
 
-.modal-plan-details h4 {
+.modal-plan-details h4, .modal-plan-details h3, .modal-plan-details h2 {
     font-weight: 600;
     font-size: 0.95rem;
     color: var(--text-primary);
@@ -3153,7 +3153,7 @@ button {
     border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.benefits-notes h4 {
+.benefits-notes h4, .benefits-notes h3, .benefits-notes h2 {
     color: var(--gold);
     margin-bottom: 16px;
     font-family: 'Playfair Display', serif;
@@ -3874,3 +3874,57 @@ a {
         animation: none;
     }
 }
+
+/* Sticky mobile lead bar + honeypot + disclaimer (2026-12-18) */
+.sticky-lead-bar{display:none}
+.hp-field{position:absolute!important;left:-9999px!important;top:auto;width:1px;height:1px;overflow:hidden}
+.disclaimer-box{border:1px solid rgba(201,168,76,.35);background:rgba(201,168,76,.07);border-radius:12px;padding:14px 16px;margin:24px 0;font-size:.88rem;line-height:1.6}
+@media (max-width:768px){
+  .sticky-lead-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(10,10,12,.97);border-top:1px solid rgba(201,168,76,.4);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .sticky-lead-bar a{flex:1;text-align:center;padding:12px 4px;border-radius:10px;font-weight:600;font-size:.92rem;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.25)}
+  .sticky-lead-bar .slb-wa{background:#1faa55;border-color:#1faa55}
+  .sticky-lead-bar .slb-book{background:#C9A84C;border-color:#C9A84C;color:#111}
+  body{padding-bottom:72px}
+  .whatsapp-float{display:none!important}
+}
+
+/* WhatsApp CTA block, related guides, SEO content sections (2026-12-18) */
+.wa-cta-block{max-width:860px;margin:40px auto;padding:28px 24px;border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.06);border-radius:16px;text-align:center}
+.wa-cta-block h2{font-family:'Playfair Display',serif;margin-bottom:12px}
+.wa-cta-block p{margin-bottom:16px;line-height:1.6}
+.wa-cta-btn{display:inline-block;background:#1faa55;color:#fff;font-weight:700;padding:13px 26px;border-radius:50px;text-decoration:none;margin:4px}
+.wa-cta-btn.wa-cta-call{background:transparent;border:1px solid rgba(201,168,76,.6);color:inherit}
+.related-guides{margin:40px 0;padding:24px;border:1px solid rgba(255,255,255,.12);border-radius:16px}
+.related-guides h2{font-family:'Playfair Display',serif;margin-bottom:14px}
+.related-guides ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.related-guides a{color:var(--text-gold,#C9A84C);text-decoration:none}
+.related-guides a:hover{text-decoration:underline}
+.guides-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:20px}
+.guides-list a{color:var(--text-gold,#C9A84C);text-decoration:none}
+.guides-list a:hover{text-decoration:underline}
+.seo-content-section p{line-height:1.75;margin-bottom:16px}
+.seo-content-section h2{font-family:'Playfair Display',serif;margin-bottom:16px}
+.seo-content-section h3{font-family:'Playfair Display',serif;margin:24px 0 10px}
+.seo-content-section a{color:var(--text-gold,#C9A84C)}
+.disc-inline{font-size:.88em;opacity:.75}
+
+/* A3: hero img, nav phone, NAP footer, enquiry form (2026-12-18) */
+.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.nav-phone{color:var(--text-gold,#C9A84C);font-weight:600;white-space:nowrap}
+@media (max-width:1100px){.nav-phone{display:none}}
+.nap-footer{padding:32px 0;border-top:1px solid rgba(255,255,255,.08);text-align:center}
+.nap-footer p{color:rgba(255,255,255,.65);font-size:.9rem;line-height:1.7;margin:4px 0}
+.nap-footer a{color:var(--text-gold,#C9A84C);text-decoration:none}
+.enquiry-section{max-width:860px;margin:40px auto;padding:0 20px}
+.enquiry-card{padding:28px 24px;border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.06);border-radius:16px}
+.enquiry-card h2{font-family:'Playfair Display',serif;margin-bottom:12px;text-align:center}
+.enquiry-card>p{margin-bottom:20px;line-height:1.6;text-align:center}
+.enquiry-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.enquiry-grid{grid-template-columns:1fr}}
+.enquiry-form .form-group label{display:block;margin-bottom:6px;font-size:.9rem}
+.enquiry-form input,.enquiry-form select{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);color:inherit;font:inherit}
+.enquiry-submit{margin-top:18px;width:100%;justify-content:center}
+.enquiry-alt{text-align:center;margin-top:14px;font-size:.92rem;line-height:1.6}
+.enquiry-alt a{color:var(--text-gold,#C9A84C)}
+.enquiry-status{text-align:center;margin-top:10px;min-height:1.2em}
+.hp-field{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}

@@ -422,7 +422,7 @@
     margin: 30px 0;
 }
 
-.insight-author h4 {
+.insight-author h4, .insight-author h3, .insight-author h2 {
     font-size: 1.5rem;
     color: var(--gold);
     margin-bottom: 5px;
@@ -552,7 +552,7 @@
     transform: translate(-50%, -50%) scale(1.1);
 }
 
-.reel-info h4 {
+.reel-info h4, .reel-info h3, .reel-info h2 {
     font-family: 'Playfair Display', serif;
     font-size: 1.4rem;
     color: white;
@@ -639,7 +639,7 @@
     flex-shrink: 0;
 }
 
-.testimonial-meta h4 {
+.testimonial-meta h4, .testimonial-meta h3, .testimonial-meta h2 {
     font-size: 1rem;
     font-weight: 600;
     color: var(--text-primary);
@@ -1858,7 +1858,7 @@ video.lazy.load-error {
     z-index: 1;
 }
 
-.social-card-info h4 {
+.social-card-info h4, .social-card-info h3, .social-card-info h2 {
     font-size: 1rem;
     font-weight: 600;
     color: var(--text-primary);
