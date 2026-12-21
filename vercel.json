@@ -17,6 +17,11 @@
       "source": "/favicon.ico",
       "destination": "/images/favicon-32.png",
       "permanent": false
+    },
+    {
+      "source": "/videos/resort-preview.mp4",
+      "destination": "https://media.githubusercontent.com/media/mishel-0/oval-palace/main/videos/resort-preview.mp4",
+      "permanent": false
     }
   ],
   "headers": [
@@ -80,12 +85,6 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/videos/resort-preview.mp4",
-      "destination": "https://media.githubusercontent.com/media/mishel-0/oval-palace/main/videos/resort-preview.mp4"
     }
   ]
 }
