@@ -269,57 +269,78 @@ window.refreshObservers = () => {
 window.openVideoModal = openVideoModal;
 window.closeVideoModal = closeVideoModal;
 
-// ---- WhatsApp lead tracking + page-context prefill (2026-12-18) ----
+// ---- WhatsApp lead tracking + page-context prefill (2026-12-18, fixed 2026-12-21) ----
 // KPI: quality WhatsApp enquiries. Every wa.me link gets a page-aware
 // prefilled message (unless it already carries a specific one) and a
 // GA4 whatsapp_click event with page/source parameters.
-document.addEventListener('DOMContentLoaded', () => {
+// Fix 2026-12-21: blog/guide pages previously loaded no gtag.js/GTM head
+// snippet, so `typeof gtag` was undefined there and the event never fired.
+// Those pages now carry the same GTM + gtag snippet as the root pages.
+// The click listener is delegated (covers sticky bar, floating button and
+// any dynamically injected link), de-duplicated per link, and falls back
+// to a dataLayer push if gtag.js is blocked or has not loaded yet.
+(function () {
+    if (window.__ovalWaTracking) return;
+    window.__ovalWaTracking = true;
     const pageTitle = (document.title || 'Oval Palace Resort').split('|')[0].trim();
-    document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
-        try {
-            const url = new URL(link.href);
-            const existing = url.searchParams.get('text') || '';
-            if (!existing || /interested in (the NRI investment opportunity at )?Oval Palace/.test(existing)) {
-                const calc = document.getElementById('calcAmount');
-                url.searchParams.set('text',
-                    "Hi, I'm interested in Oval Palace Resort partnership plans. Please share details. (Page: " +
-                    pageTitle + ' — ' + window.location.pathname + ')');
-                link.href = url.toString();
-            }
-        } catch (e) {}
-        link.addEventListener('click', () => {
+    function fire(name, params) {
+        if (typeof gtag === 'function') {
+            gtag('event', name, params);
+        } else {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push(Object.assign({ event: name }, params));
+        }
+    }
+    function sourceOf(link) {
+        if (link.id) return link.id;
+        if (link.classList.contains('slb-wa')) return 'sticky_bar';
+        if (link.classList.contains('whatsapp-float')) return 'whatsapp_float';
+        if (link.classList.contains('wa-cta-btn')) return 'wa_cta_block';
+        if (link.classList.contains('slb-call')) return 'sticky_bar_call';
+        return link.className || 'whatsapp_link';
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+            try {
+                const url = new URL(link.href);
+                const existing = url.searchParams.get('text') || '';
+                if (!existing || /interested in (the NRI investment opportunity at )?Oval Palace/.test(existing)) {
+                    url.searchParams.set('text',
+                        "Hi, I'm interested in Oval Palace Resort partnership plans. Please share details. (Page: " +
+                        pageTitle + ' \u2014 ' + window.location.pathname + ')');
+                    link.href = url.toString();
+                }
+            } catch (e) {}
+        });
+    });
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest ? e.target.closest('a[href*="wa.me/"], a[href^="tel:"]') : null;
+        if (!link) return;
+        const now = Date.now();
+        if (link.__ovalClickAt && now - link.__ovalClickAt < 1500) return; // no duplicate firing
+        link.__ovalClickAt = now;
+        const isWa = link.href.indexOf('wa.me/') !== -1;
+        if (isWa && link.id === 'calcWhatsApp') {
             const calc = document.getElementById('calcAmount');
-            if (link.id === 'calcWhatsApp' && calc && calc.value) {
+            if (calc && calc.value) {
                 try {
                     const url = new URL(link.href);
                     url.searchParams.set('text',
-                        "Hi, I used the Oval Palace calculator for an investment of ₹" +
+                        "Hi, I used the Oval Palace calculator for an investment of \u20b9" +
                         Number(calc.value).toLocaleString('en-IN') +
                         ". Please share the partnership plan details and projected returns.");
                     link.href = url.toString();
-                } catch (e) {}
+                } catch (err) {}
             }
-            if (typeof gtag === 'function') {
-                gtag('event', 'whatsapp_click', {
-                    page_path: window.location.pathname,
-                    page_title: pageTitle,
-                    link_source: link.id || link.className || 'whatsapp_link',
-                    link_text: (link.textContent || '').trim().slice(0, 60)
-                });
-            }
+        }
+        fire(isWa ? 'whatsapp_click' : 'call_click', {
+            page_path: window.location.pathname,
+            page_title: pageTitle,
+            link_source: sourceOf(link),
+            link_text: (link.textContent || '').trim().slice(0, 60)
         });
     });
-    document.querySelectorAll('a[href^="tel:"]').forEach(link => {
-        link.addEventListener('click', () => {
-            if (typeof gtag === 'function') {
-                gtag('event', 'call_click', {
-                    page_path: window.location.pathname,
-                    link_source: link.className || 'tel_link'
-                });
-            }
-        });
-    });
-});
+})();
 
 // ---- Compact enquiry form (blog index / construction / events, 2026-12-18) ----
 // Same delivery contract as script.js saveLead(): POST /api/lead first
