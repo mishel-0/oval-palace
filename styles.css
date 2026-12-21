@@ -3267,10 +3267,10 @@ button {
     transform: scale(1.1);
 }
 
-.instagram-link i, .social-link[aria-label="Instagram"] i { color: #E1306C !important; }
-.facebook-link i, .social-link[aria-label="Facebook"] i { color: #4267B2 !important; }
-.youtube-link i, .social-link[aria-label="Youtube"] i { color: #FF0000 !important; }
-.linkedin-link i, .social-link[aria-label="LinkedIn"] i { color: #0077B5 !important; }
+.instagram-link i, .social-link[aria-label*="Instagram"] i { color: #E1306C !important; }
+.facebook-link i, .social-link[aria-label*="Facebook"] i { color: #4267B2 !important; }
+.youtube-link i, .social-link[aria-label*="YouTube"] i { color: #FF0000 !important; }
+.linkedin-link i, .social-link[aria-label*="LinkedIn"] i { color: #0077B5 !important; }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1200px) {
@@ -3928,3 +3928,9 @@ a {
 .enquiry-alt a{color:var(--text-gold,#C9A84C)}
 .enquiry-status{text-align:center;margin-top:10px;min-height:1.2em}
 .hp-field{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
+
+/* Footer socials (all pages) */
+.footer-socials{margin-top:20px}
+.footer-socials-text{color:rgba(255,255,255,.65);font-size:.9rem;line-height:1.7;margin:8px 0}
+.footer-socials-text a{color:var(--text-gold,#C9A84C);text-decoration:none}
+.footer-socials-text a:hover{text-decoration:underline}
