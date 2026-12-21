@@ -98,7 +98,7 @@ function renderCalendar() {
         grid.appendChild(dayEl);
     }
 
-    lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
 }
 
 function selectDate(el, date) {
@@ -216,7 +216,7 @@ function openBookingModal(planName, total) {
     document.getElementById('bookingSuccessView').style.display = 'none';
     document.getElementById('bookingModal').classList.add('active');
     document.body.style.overflow = 'hidden';
-    lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
 }
 
 function closeBookingModal() {
@@ -266,12 +266,12 @@ async function submitBooking(e) {
             document.getElementById('bookingSuccessView').style.display = 'block';
             modalContent.style.opacity = '1';
             modalContent.style.transform = 'scale(1)';
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }, 300);
     } else {
         document.getElementById('bookingFormView').style.display = 'none';
         document.getElementById('bookingSuccessView').style.display = 'block';
-        lucide.createIcons();
+        if (window.lucide) lucide.createIcons();
     }
 }
 
@@ -700,7 +700,7 @@ function showBotMessages(messages, options = null) {
                 <div class="typing-indicator"><span></span><span></span><span></span></div>
             `;
             container.appendChild(typingEl);
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
             scrollChatToBottom();
 
             // Replace with actual message
@@ -846,11 +846,11 @@ function addUserMessage(text) {
     const msgEl = document.createElement('div');
     msgEl.className = 'chat-message user';
     msgEl.innerHTML = `
-        <div class="chat-avatar-small"><i data-lucide="user"></i></div>
+        <div class="chat-avatar-small"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
         <div class="chat-bubble">${text}</div>
     `;
     container.appendChild(msgEl);
-    lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
     scrollChatToBottom();
 }
 
