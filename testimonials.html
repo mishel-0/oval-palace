@@ -81,38 +81,7 @@
     ]
 }
     </script>
-    <!-- Product + reviews (AggregateRating kept once, on home Resort schema) -->
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Oval Palace Resort Investment",
-    "image": "https://www.ovalpalaceresort.com/images/og-image.png",
-    "brand": {"@type": "Organization", "name": "Nalakath Holdings", "sameAs": ["https://www.facebook.com/nalakathholding", "https://www.instagram.com/nalakath_holdings/", "https://www.linkedin.com/company/nalakathholdings/", "https://www.youtube.com/@NalakathHoldings"]},
-    "description": "Premium hospitality investment opportunity in Perinthalmanna, Kerala by Nalakath Holdings.",
-    "review": [{
-        "@type": "Review",
-        "author": {"@type": "Person", "name": "V.G. Ragunath"},
-        "reviewBody": "A landmark project that will transform Perinthalmanna. Nalakath Holdings has a clear vision for luxury hospitality in Kerala.",
-        "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-    },{
-        "@type": "Review",
-        "author": {"@type": "Person", "name": "Sameer Babu"},
-        "reviewBody": "Investing in Oval Palace Resort was the best decision. The transparency and professionalism of Nalakath Holdings is unmatched.",
-        "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-    },{
-        "@type": "Review",
-        "author": {"@type": "Person", "name": "Local MLA"},
-        "reviewBody": "Oval Palace Resort will put Perinthalmanna on the global tourism map. A proud project for Malappuram district.",
-        "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-    },{
-        "@type": "Review",
-        "author": {"@type": "Person", "name": "Film Actor"},
-        "reviewBody": "The architectural vision and scale of Oval Palace is world-class. This is Kerala's next iconic destination.",
-        "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-    }]
-}
-    </script>
+    <!-- Product/Review schema removed 2026-12-28: GSC Review-snippets critical (multiple reviews without aggregateRating); AggregateRating stays once on home. Visible testimonials unchanged. -->
     <!-- VideoObject: Testimonials -->
     <script type="application/ld+json">
     {
