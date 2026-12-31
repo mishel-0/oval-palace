@@ -4014,3 +4014,31 @@ a {
     .sticky-lead-bar a { font-size: 0.8rem; }
     .sticky-lead-bar { gap: 6px; padding-left: 8px; padding-right: 8px; }
 }
+
+/* ===== Mobile conversion 2026-12-31 (mobile only; desktop unchanged) ===== */
+.mobile-wa-hero,.mobile-trust,.mobile-cta-block{display:none}
+@media (max-width:768px){
+  /* Sticky: one-tap WhatsApp dominant, Call secondary, form link removed */
+  .sticky-lead-bar .slb-book{display:none!important}
+  .sticky-lead-bar .slb-call{flex:.85}
+  .sticky-lead-bar .slb-wa{flex:2;font-size:.98rem;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+  .sticky-lead-bar .slb-wa svg{width:19px;height:19px;flex:none}
+  .sticky-lead-bar a{min-height:44px}
+  /* Hero WhatsApp CTA + trust line */
+  .hero-ctas .btn-primary.desktop-hero-cta{display:none}
+  .mobile-wa-hero{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#1faa55;color:#fff!important;font-weight:700;border-radius:12px;padding:16px 20px;min-height:54px;text-decoration:none;width:100%}
+  .mobile-wa-hero svg{width:20px;height:20px;flex:none}
+  .mobile-trust{display:block;margin:14px auto 0;max-width:340px;text-align:center;font-size:.85rem;line-height:1.5;color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  .page-hero .mobile-trust{margin-top:16px}
+  .page-hero .mobile-wa-hero{width:auto;margin-top:18px;padding:14px 22px}
+  /* In-page conversion block */
+  .mobile-cta-block{display:block;margin:26px 16px;padding:22px 18px;border:1px solid rgba(201,168,76,.55);border-radius:16px;background:rgba(12,12,14,.96);text-align:center}
+  .article-content .mobile-cta-block,.blog-article .mobile-cta-block{margin:26px 0}
+  .mobile-cta-block h3{margin:0 0 8px;font-family:'Playfair Display',serif;font-size:1.35rem;color:#fff}
+  .mobile-cta-block p{margin:0 0 16px;font-size:.92rem;line-height:1.55;color:rgba(255,255,255,.85)}
+  .mobile-wa-btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:14px 16px;border-radius:12px;background:#1faa55;color:#fff!important;font-weight:700;font-size:1rem;text-decoration:none}
+  .mobile-call-btn{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:12px 16px;border-radius:12px;border:1px solid rgba(201,168,76,.7);color:#C9A84C!important;font-weight:600;text-decoration:none}
+  /* Form friction */
+  form button[type="submit"]{min-height:54px;font-size:1rem}
+  .enquiry-status a,.form-success-wa{color:#25d366;font-weight:700}
+}

@@ -363,8 +363,19 @@ function submitContact(e) {
         'Message': data.message || 'No message'
     });
 
-    alert('Thank you! Your message has been sent. Our team will get back to you shortly.');
-    document.getElementById('contactForm').reset();
+    var form = document.getElementById('contactForm');
+    var done = document.getElementById('contactSuccessWa');
+    if (!done) {
+        done = document.createElement('p');
+        done.id = 'contactSuccessWa';
+        done.setAttribute('role', 'status');
+        done.style.cssText = 'margin-top:16px;line-height:1.6;';
+        form.after(done);
+    }
+    done.innerHTML = 'Thank you — your message is with the team. Want the plan faster? ' +
+        '<a class="form-success-wa" href="https://wa.me/916238598102?text=Hi%2C%20I%20just%20sent%20a%20message%20on%20the%20Oval%20Palace%20website.%20Please%20share%20the%20%E2%82%B95%20lakh%20plan%20details." target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a>' +
+        ' or call <a href="tel:+917994971100">+91 79949 71100</a>.';
+    form.reset();
 }
 
 // ==================== NEWSLETTER ====================

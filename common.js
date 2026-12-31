@@ -324,6 +324,8 @@ window.closeVideoModal = closeVideoModal;
     function sourceOf(link) {
         if (link.id) return link.id;
         if (link.classList.contains('slb-wa')) return 'sticky_bar';
+        if (link.classList.contains('mobile-wa-hero')) return 'hero_whatsapp';
+        if (link.classList.contains('mobile-wa-btn')) return 'mobile_cta_block';
         if (link.classList.contains('whatsapp-float')) return 'whatsapp_float';
         if (link.classList.contains('wa-cta-btn')) return 'wa_cta_block';
         if (link.classList.contains('slb-call')) return 'sticky_bar_call';
@@ -486,11 +488,53 @@ window.closeVideoModal = closeVideoModal;
             localStorage.setItem('ovalPalace_leads', JSON.stringify(leads));
         } catch (e) {}
         if (status) {
-            status.textContent = delivered
-                ? 'Thank you — your enquiry is with the team. We reply Monday to Saturday, 9:00 AM to 6:00 PM IST. For anything urgent, WhatsApp +91 79949 71100.'
-                : 'Sorry, that did not go through. Please WhatsApp us on +91 79949 71100 instead.';
+            status.innerHTML = delivered
+                ? 'Thank you — your enquiry is with the team. Want the plan faster? <a href="https://wa.me/916238598102?text=Hi%2C%20I%20just%20sent%20an%20enquiry%20on%20the%20Oval%20Palace%20website.%20Please%20share%20the%20%E2%82%B95%20lakh%20plan%20details." target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a> or call <a href="tel:+917994971100">+91 79949 71100</a> (Mon–Sat, 9 AM–6 PM IST).'
+                : 'Sorry, that did not go through. Please <a href="https://wa.me/916238598102?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort%20plans%20from%20%E2%82%B95%20lakh.%20Please%20share%20details." target="_blank" rel="noopener noreferrer">WhatsApp us</a> or call <a href="tel:+917994971100">+91 79949 71100</a> instead.';
         }
         if (delivered) form.reset();
         if (button) button.disabled = false;
     };
+})();
+
+// ---- Mobile conversion 2026-12-31 ----
+// Sticky bar: WhatsApp dominant with a qualified label, Call secondary.
+// Relabelled here so every page benefits, not only edited templates.
+// Blog articles: early one-tap WhatsApp block (mobile only via CSS),
+// instead of the first WhatsApp CTA sitting ~7,000px down the page.
+// Speed: lazy-load any image the templates missed (hero/logo excluded).
+(function () {
+    var WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.83 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.44c.27-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.14.11.31.02.5-.09.19-.14.31-.27.47-.14.17-.29.37-.41.5-.14.14-.29.29-.12.57.16.29.73 1.2 1.57 1.95 1.08.96 1.99 1.26 2.28 1.4.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.64-.14.26.09 1.66.78 1.94.93.29.14.48.21.55.33.07.12.07.68-.16 1.36z"/></svg>';
+    document.addEventListener('DOMContentLoaded', function () {
+        var wa = document.querySelector('.sticky-lead-bar .slb-wa');
+        if (wa) {
+            wa.innerHTML = WA_SVG + '<span>WhatsApp — ₹5L details</span>';
+            wa.setAttribute('aria-label', 'WhatsApp Oval Palace for ₹5 lakh plan details');
+        }
+        var call = document.querySelector('.sticky-lead-bar .slb-call');
+        if (call) { call.textContent = 'Call now'; call.setAttribute('aria-label', 'Call Oval Palace on +91 79949 71100'); }
+
+        document.querySelectorAll('img:not([loading])').forEach(function (img) {
+            if (/logo|hero-1/.test(img.getAttribute('src') || '')) return;
+            img.loading = 'lazy'; img.decoding = 'async';
+        });
+
+        var path = window.location.pathname;
+        var isArticle = /^\/blog\/.+/.test(path) && !document.querySelector('.mobile-cta-block');
+        var article = document.querySelector('.article-content, .blog-article');
+        if (isArticle && article) {
+            var sections = article.querySelectorAll(':scope > .blog-section');
+            var paras = article.querySelectorAll(':scope > p');
+            var anchor = sections[0] || paras[Math.min(2, paras.length - 1)];
+            if (anchor) {
+                var block = document.createElement('div');
+                block.className = 'mobile-cta-block';
+                block.innerHTML = '<h3>Get the ₹5 lakh plan details</h3>' +
+                    '<p>Units from ₹5 lakh. 12% targeted yield — a projection, not guaranteed. 4.9/5 from 127 reviews, 100+ investors.</p>' +
+                    '<a id="blogEarlyWhatsApp" class="mobile-wa-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/916238598102?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort%20partnership%20plans%20(units%20from%20%E2%82%B95%20lakh).%20Please%20share%20plan%20details%2C%20projected%20returns%20and%20current%20availability.">WhatsApp — get plan &amp; projection</a>' +
+                    '<a class="mobile-call-btn" href="tel:+917994971100">Call +91 79949 71100</a>';
+                anchor.after(block);
+            }
+        }
+    });
 })();

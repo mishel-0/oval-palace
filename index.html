@@ -74,7 +74,7 @@
     <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.js"></script>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css?v=20261230-mobilefix">
+    <link rel="stylesheet" href="styles.css?v=20261231-conversion">
 
     <!-- Schema Markup -->
     <!-- Resort Schema -->
@@ -348,7 +348,8 @@
                 A premium resort opportunity in Kerala.
             </p>
             <div class="hero-ctas">
-                <a href="#investment" class="btn-primary">
+                <a id="heroWhatsApp" href="https://wa.me/916238598102?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort%20partnership%20plans%20%28units%20from%20%E2%82%B95%20lakh%29.%20Please%20share%20plan%20details%2C%20projected%20returns%20and%20current%20availability." target="_blank" rel="noopener noreferrer" class="mobile-wa-hero">WhatsApp &mdash; get &#8377;5 lakh plan</a>
+                <a href="#investment" class="btn-primary desktop-hero-cta">
                     <i data-lucide="mail"></i>
                     Request Investment Brief
                 </a>
@@ -357,6 +358,7 @@
                     Book Appointment
                 </a>
             </div>
+            <p class="mobile-trust">4.9/5 from 127 reviews &middot; 100+ investors &middot; Units from &#8377;5 lakh &middot; 12% targeted yield, not guaranteed</p>
 
 
         </div>
@@ -962,15 +964,15 @@
                         <div class="hp-field" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
                         <div class="form-group">
                             <label for="apptName">Full Name</label>
-                            <input type="text" id="apptName" placeholder="Enter your full name" required>
+                            <input type="text" id="apptName" name="name" autocomplete="name" enterkeyhint="next" placeholder="Enter your full name" required>
                         </div>
                         <div class="form-group">
                             <label for="apptEmail">Email Address</label>
-                            <input type="email" id="apptEmail" placeholder="your@email.com" required>
+                            <input type="email" id="apptEmail" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="your@email.com" required>
                         </div>
                         <div class="form-group">
                             <label for="apptPhone">Phone Number</label>
-                            <input type="tel" id="apptPhone" placeholder="+91 XXXXX XXXXX" required>
+                            <input type="tel" id="apptPhone" name="phone" autocomplete="tel" inputmode="tel" enterkeyhint="done" placeholder="+91 XXXXX XXXXX" required>
                         </div>
                         <div class="form-group">
                             <label>Preferred Mode</label>
@@ -1085,19 +1087,20 @@
 
                 <div class="contact-form reveal">
                     <h3>Send us a Message</h3>
+                    <div class="mobile-cta-block"><h3>Faster on WhatsApp</h3><p>Units from &#8377;5 lakh. 12% targeted yield &mdash; a projection, not guaranteed. 4.9/5 from 127 reviews, 100+ investors.</p><a id="contactWhatsApp" class="mobile-wa-btn" href="https://wa.me/916238598102?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort%20partnership%20plans%20%28units%20from%20%E2%82%B95%20lakh%29.%20Please%20share%20plan%20details%2C%20projected%20returns%20and%20current%20availability." target="_blank" rel="noopener noreferrer">WhatsApp &mdash; get plan &amp; projection</a><a class="mobile-call-btn" href="tel:+917994971100">Call +91 79949 71100</a></div>
                     <form id="contactForm" onsubmit="submitContact(event)">
                         <div class="hp-field" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
                         <div class="form-group">
                             <label for="contactName">Full Name</label>
-                            <input type="text" id="contactName" placeholder="Your full name" required>
+                            <input type="text" id="contactName" name="name" autocomplete="name" enterkeyhint="next" placeholder="Your full name" required>
                         </div>
                         <div class="form-group">
                             <label for="contactEmail">Email</label>
-                            <input type="email" id="contactEmail" placeholder="your@email.com" required>
+                            <input type="email" id="contactEmail" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="your@email.com" required>
                         </div>
                         <div class="form-group">
                             <label for="contactPhone">Phone</label>
-                            <input type="tel" id="contactPhone" placeholder="+91 XXXXX XXXXX" required>
+                            <input type="tel" id="contactPhone" name="phone" autocomplete="tel" inputmode="tel" enterkeyhint="done" placeholder="+91 XXXXX XXXXX" required>
                         </div>
                         <div class="form-group">
                             <label for="contactInterest">Interested In</label>
@@ -1115,7 +1118,7 @@
                         </div>
                         <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
                             <i data-lucide="send"></i>
-                            Send Message
+                            Send message &mdash; get plan details
                         </button>
                     </form>
                 </div>
@@ -1232,15 +1235,15 @@
                         <div class="hp-field" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
                     <div class="form-group">
                         <label for="bookName">Full Name</label>
-                        <input type="text" id="bookName" placeholder="Enter your full name" required>
+                        <input type="text" id="bookName" name="name" autocomplete="name" enterkeyhint="next" placeholder="Enter your full name" required>
                     </div>
                     <div class="form-group">
                         <label for="bookEmail">Email Address</label>
-                        <input type="email" id="bookEmail" placeholder="your@email.com" required>
+                        <input type="email" id="bookEmail" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="your@email.com" required>
                     </div>
                     <div class="form-group">
                         <label for="bookPhone">Phone Number</label>
-                        <input type="tel" id="bookPhone" placeholder="+91 XXXXX XXXXX" required>
+                        <input type="tel" id="bookPhone" name="phone" autocomplete="tel" inputmode="tel" enterkeyhint="done" placeholder="+91 XXXXX XXXXX" required>
                     </div>
                     <div class="form-group">
                         <label for="bookPayment">Preferred Payment Mode</label>
@@ -1268,7 +1271,7 @@
                         <i data-lucide="check"></i>
                     </div>
                     <h3>Request received</h3>
-                    <p>Thank you for your interest. The NRI desk will send the next steps for this contribution level to your email.</p>
+                    <p>Thank you for your interest. The NRI desk will send the next steps for this contribution level to your email. Want it faster? <a class="form-success-wa" href="https://wa.me/916238598102?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort%20partnership%20plans%20%28units%20from%20%E2%82%B95%20lakh%29.%20Please%20share%20plan%20details%2C%20projected%20returns%20and%20current%20availability." target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a>.</p>
                     <button class="btn-primary" style="margin-top: 24px;" onclick="closeBookingModal()">
                         Close
                     </button>
@@ -1287,6 +1290,7 @@
                 </div>
                 <h3>Appointment Booked!</h3>
                 <p id="appointmentConfirmText">Your appointment has been scheduled. We'll send a confirmation to your email shortly.</p>
+                <p style="margin-top:12px;">Want the plan before the call? <a class="form-success-wa" href="https://wa.me/916238598102?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort%20partnership%20plans%20%28units%20from%20%E2%82%B95%20lakh%29.%20Please%20share%20plan%20details%2C%20projected%20returns%20and%20current%20availability." target="_blank" rel="noopener noreferrer">Get it on WhatsApp</a>.</p>
                 <button class="btn-primary" style="margin-top: 24px;" onclick="closeAppointmentSuccess()">
                     Done
                 </button>
@@ -1303,9 +1307,9 @@
     </div>
 
     <!-- ==================== SCRIPTS ==================== -->
-    <script defer src="common.js?v=20261230-mobilefix"></script>
-    <script defer src="script.js?v=20261221-1"></script>
-<nav class="sticky-lead-bar" aria-label="Quick contact"><a href="tel:+917994971100" class="slb-call">Call</a><a href="https://wa.me/916238598102?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener noreferrer" class="slb-wa">WhatsApp</a><a href="/#appointment" class="slb-book">Book a consultation</a></nav>
+    <script defer src="common.js?v=20261231-conversion"></script>
+    <script defer src="script.js?v=20261231-conversion"></script>
+<nav class="sticky-lead-bar" aria-label="Quick contact"><a href="tel:+917994971100" class="slb-call">Call now</a><a href="https://wa.me/916238598102?text=Hi%2C%20I%27m%20interested%20in%20Oval%20Palace%20Resort.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener noreferrer" class="slb-wa">WhatsApp</a><a href="/#appointment" class="slb-book">Book a consultation</a></nav>
 </body>
 </html>
 
