@@ -539,27 +539,42 @@ window.closeVideoModal = closeVideoModal;
     });
 })();
 
-// ---- ROI funnel card 2026-12-31 ----
-// 3-tap micro-commitment funnel on home / resort-overview / nri-investment:
-// amount (instant targeted-return illustration) -> goal + timeline ->
+// ---- Oval Palace enquiry, editorial redesign 2026-12-31 ----
+// Same flow as the 2026-12-31 funnel, presented as a printed resort
+// prospectus rather than a card of chips: amount (instant targeted-
+// return illustration, disclaimer adjacent) -> goal + timeline ->
 // name + phone last -> POST /api/lead (stored) -> Continue on WhatsApp
-// prefilled with the answers. Lead magnet: personalised projection on
-// WhatsApp. Skip-to-WhatsApp escape always visible. Facts are the
-// Mishel-confirmed ones only: 12% TARGETED yield (not guaranteed,
-// disclaimer adjacent to every number), 4.9/5 from 127 reviews,
-// 100+ investors, units from ₹5 lakh. No scarcity, no return guarantee.
+// prefilled with the answers, plus site-visit / call options.
+// Skip-to-WhatsApp escape always visible. Facts are the Mishel-confirmed
+// ones only: 12% TARGETED yield (not guaranteed), 4.9/5 from 127
+// reviews, 100+ investors, units from ₹5 lakh, Perinthalmanna near KCA.
 (function () {
     var PAGES = { '/': 'home', '/index.html': 'home', '/resort-overview.html': 'resort-overview', '/nri-investment.html': 'nri-investment', '/resort-overview': 'resort-overview', '/nri-investment': 'nri-investment' };
     var page = PAGES[window.location.pathname];
     if (!page) return;
     var WA = 'https://wa.me/916238598102';
+    var WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.83 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.44c.27-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.14.11.31.02.5-.09.19-.14.31-.27.47-.14.17-.29.37-.41.5-.14.14-.29.29-.12.57.16.29.73 1.2 1.57 1.95 1.08.96 1.99 1.26 2.28 1.4.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.64-.14.26.09 1.66.78 1.94.93.29.14.48.21.55.33.07.12.07.68-.16 1.36z"/></svg>';
     var AMOUNTS = [
-        { id: '5l', label: '₹5 lakh', sub: '1 unit', math: '<strong>₹60,000/year</strong> targeted illustration<br>₹5,00,000 at 12% targeted p.a. ≈ ₹5,000/month' },
-        { id: '5-10l', label: '₹5–10 lakh', sub: '1–2 units', math: '<strong>₹60,000–₹1,20,000/year</strong> targeted illustration<br>at 12% targeted p.a. ≈ ₹5,000–₹10,000/month' },
-        { id: '10l+', label: '₹10 lakh+', sub: '2+ units', math: '<strong>₹1,20,000+/year</strong> targeted illustration<br>₹10,00,000+ at 12% targeted p.a. ≈ ₹10,000+/month' }
+        { id: '5l', label: '₹5 lakh', desc: 'One unit — the entry point. Most people start by asking what this amount works out to, so we will show you below.',
+          big: '₹60,000 a year',
+          body: 'That is ₹5,00,000 at the targeted 12% a year — roughly ₹5,000 a month on paper. Targeted means it is the figure the project is aiming for, not a guaranteed payment: what partners actually receive depends on how the resort performs, under the terms in the partnership agreement.' },
+        { id: '5-10l', label: '₹5–10 lakh', desc: 'One to two units, for a larger share in the partnership from the start.',
+          big: '₹60,000–₹1,20,000 a year',
+          body: 'That is the range at the targeted 12% a year — roughly ₹5,000–₹10,000 a month on paper, depending on the exact amount. Targeted means it is the figure the project is aiming for, not a guaranteed payment: what partners actually receive depends on how the resort performs, under the terms in the partnership agreement.' },
+        { id: '10l+', label: '₹10 lakh or more', desc: 'Two units and above. Tell us the figure you have in mind and we will work it out with you properly.',
+          big: '₹1,20,000+ a year',
+          body: 'That is ₹10,00,000 and above at the targeted 12% a year — roughly ₹10,000 or more a month on paper. Targeted means it is the figure the project is aiming for, not a guaranteed payment: what partners actually receive depends on how the resort performs, under the terms in the partnership agreement.' }
     ];
-    var GOALS = ['Monthly income', 'Long-term growth', 'NRI investment'];
-    var TIMES = ['Now', '1–3 months', 'Researching'];
+    var GOALS = [
+        { label: 'Monthly income', desc: 'A regular income from your contribution matters more to you than waiting for one payout at the end.' },
+        { label: 'Long-term growth', desc: 'You are comfortable leaving the money in for a few years while the resort business builds.' },
+        { label: 'NRI investment', desc: 'You earn outside India and want a documented investment back home in Kerala that you can follow from abroad.' }
+    ];
+    var TIMES = [
+        { label: 'Now', desc: 'The funds are ready. Send the full details and I will read them properly.' },
+        { label: '1–3 months', desc: 'I am planning this in the coming weeks and want to compare before I decide.' },
+        { label: 'Researching', desc: 'I am still reading and checking. Send the details — there is no rush from my side.' }
+    ];
     var state = { amount: '', amountId: '', goal: '', timeline: '', started: false };
 
     function fire(name, params) {
@@ -571,10 +586,17 @@ window.closeVideoModal = closeVideoModal;
     }
     function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function waLink() {
-        var msg = 'Hi, I used the Oval Palace projection tool. Investment: ' + (state.amount || '₹5 lakh') +
+        var msg = 'Hi, I just enquired on the Oval Palace website. Amount I am considering: ' + (state.amount || '₹5 lakh') +
             '. Goal: ' + (state.goal || '—') + '. Timeline: ' + (state.timeline || '—') +
-            '. Please share my personalised projection details (12% targeted, not guaranteed) and the next steps.';
+            '. Please send the full plan details (12% targeted, not guaranteed) and tell me how a site visit works.';
         return WA + '?text=' + encodeURIComponent(msg);
+    }
+    function row(num, title, desc, attr) {
+        return '<button type="button" class="ovf-row" ' + attr + '>' +
+            '<span class="ovf-num" aria-hidden="true">' + num + '</span>' +
+            '<span class="ovf-row-text"><span class="ovf-row-title">' + esc(title) + '</span>' +
+            '<span class="ovf-row-desc">' + esc(desc) + '</span></span>' +
+            '<span class="ovf-arrow" aria-hidden="true">→</span></button>';
     }
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -585,71 +607,104 @@ window.closeVideoModal = closeVideoModal;
         wrap.className = 'ovf-wrap';
         wrap.innerHTML =
             '<div class="ovf-card" id="ovfCard">' +
-            '<p class="ovf-eyebrow">60-second projection</p>' +
-            '<h2>What could your money do at Oval Palace?</h2>' +
-            '<p class="ovf-sub">Answer 3 taps and get your personalised projection on WhatsApp — plan details, targeted returns and next steps.</p>' +
-            '<p class="ovf-trust"><strong>4.9/5</strong> from 127 reviews · <strong>100+ investors</strong> · units from <strong>₹5 lakh</strong></p>' +
-            '<div class="ovf-progress" aria-hidden="true"><span class="ovf-dot on"></span><span class="ovf-dot"></span><span class="ovf-dot"></span><span class="ovf-step-label">Step 1 of 3</span></div>' +
+            '<div class="ovf-head">' +
+            '<p class="ovf-eyebrow">Oval Palace Resort · Perinthalmanna, near KCA</p>' +
+            '<h2>A share in a Perinthalmanna resort, <em>from ₹5 lakh.</em></h2>' +
+            '<p class="ovf-lede">Oval Palace Resort is a Nalakath Holdings hospitality project in Perinthalmanna, near the KCA cricket stadium. Partners do not buy a room to run themselves. They take units in the partnership, and the contribution, the return terms, the lock-in and the exit are set out in the partnership agreement — which you read in full before any money moves.</p>' +
+            '<p class="ovf-trust"><strong>4.9/5</strong> from 127 reviews &nbsp;·&nbsp; <strong>100+ investors</strong> &nbsp;·&nbsp; entry from <strong>₹5 lakh</strong></p>' +
+            '</div>' +
+            '<div class="ovf-grid"><div class="ovf-main">' +
             '<div class="ovf-summary" id="ovfSummary"></div>' +
-            // Step 1: amount
-            '<div class="ovf-step" data-step="1"><p class="ovf-q">How much are you thinking of investing?</p>' +
-            '<div class="ovf-chips">' + AMOUNTS.map(function (a) {
-                return '<button type="button" class="ovf-chip" data-amount="' + a.id + '">' + a.label + '<small>' + a.sub + '</small></button>';
+            '<div class="ovf-step" data-step="1">' +
+            '<p class="ovf-label">First — the amount</p>' +
+            '<p class="ovf-q">How much were you thinking of putting in?</p>' +
+            '<p class="ovf-note">Choose the closest figure. We will show you what it works out to at the targeted rate, then send the full plan for that amount on WhatsApp.</p>' +
+            '<div class="ovf-rows">' + AMOUNTS.map(function (a, i) {
+                return row('0' + (i + 1), a.label, a.desc, 'data-amount="' + a.id + '"');
             }).join('') + '</div>' +
             '<div class="ovf-math" id="ovfMath" aria-live="polite"></div></div>' +
-            // Step 2: goal + timeline
-            '<div class="ovf-step ovf-hidden" data-step="2"><p class="ovf-q">What is your goal?</p>' +
-            '<div class="ovf-chips">' + GOALS.map(function (g) {
-                return '<button type="button" class="ovf-chip" data-goal="' + esc(g) + '">' + esc(g) + '</button>';
+            '<div class="ovf-step ovf-hidden" data-step="2">' +
+            '<p class="ovf-label">Then — what you want from it</p>' +
+            '<p class="ovf-q">What are you hoping this money does for you?</p>' +
+            '<div class="ovf-rows">' + GOALS.map(function (g, i) {
+                return row('0' + (i + 1), g.label, g.desc, 'data-goal="' + esc(g.label) + '"');
             }).join('') + '</div>' +
-            '<div id="ovfTimeline" class="ovf-hidden"><p class="ovf-q" style="margin-top:20px">When are you thinking?</p>' +
-            '<div class="ovf-chips ovf-chips-3">' + TIMES.map(function (t) {
-                return '<button type="button" class="ovf-chip" data-time="' + esc(t) + '">' + esc(t) + '</button>';
+            '<div id="ovfTimeline" class="ovf-hidden">' +
+            '<p class="ovf-label ovf-label-gap">And when?</p>' +
+            '<p class="ovf-q">When were you thinking of deciding?</p>' +
+            '<div class="ovf-rows">' + TIMES.map(function (t, i) {
+                return row('0' + (i + 1), t.label, t.desc, 'data-time="' + esc(t.label) + '"');
             }).join('') + '</div></div>' +
-            '<p class="ovf-foot"><button type="button" class="ovf-back" data-back="1">← Back</button></p></div>' +
-            // Step 3: name + phone last
-            '<div class="ovf-step ovf-hidden" data-step="3"><p class="ovf-q">Where should we send your projection?</p>' +
+            '<p class="ovf-foot"><button type="button" class="ovf-back" data-back="1">← Change the amount</button></p></div>' +
+            '<div class="ovf-step ovf-hidden" data-step="3">' +
+            '<p class="ovf-label">Finally — where to send it</p>' +
+            '<p class="ovf-q">Where should we send the details?</p>' +
+            '<p class="ovf-note" id="ovfSendPara">Leave your name and WhatsApp number and we will send the full plan — the contribution, the targeted-return terms, the lock-in and exit, and how a site visit works. If you are outside India, the same details come to you on WhatsApp and we can talk it through on a call.</p>' +
             '<form class="ovf-form" id="ovfForm" novalidate>' +
-            '<label>Your name<input name="name" type="text" autocomplete="name" placeholder="e.g. Ahmed" required></label>' +
+            '<label>Your name<input name="name" type="text" autocomplete="name" placeholder="Your full name" required></label>' +
             '<label>WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 …" required></label>' +
+            '<span class="ovf-hint">Add your country code if you are writing from abroad.</span>' +
             '<input class="hp-field" name="company_website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-            '<button type="submit" class="ovf-submit" id="ovfSubmit">Get my projection on WhatsApp</button>' +
-            '<p class="ovf-micro">We reply on WhatsApp with your projection. 12% is a targeted yield — a projection, not guaranteed.</p>' +
+            '<button type="submit" class="ovf-btn" id="ovfSubmit">Send the details on WhatsApp <span aria-hidden="true">→</span></button>' +
+            '<p class="ovf-micro">No payment is taken here, and nothing is decided on this page. <strong>4.9/5</strong> from 127 reviews · <strong>100+ investors</strong> · from <strong>₹5 lakh</strong>. Read the agreement and take your time before you decide.</p>' +
             '<p class="ovf-status" id="ovfStatus" aria-live="polite"></p></form>' +
-            '<p class="ovf-foot"><button type="button" class="ovf-back" data-back="2">← Back</button></p></div>' +
-            // Success
-            '<div class="ovf-step ovf-hidden" data-step="done"><div class="ovf-success">' +
-            '<div class="ovf-check" aria-hidden="true">✓</div>' +
-            '<p class="ovf-q" id="ovfDoneTitle">Done — your projection is on its way.</p>' +
-            '<p class="ovf-sub" id="ovfDoneSub">Tap below and we will continue on WhatsApp with your numbers.</p>' +
-            '<a class="ovf-wa-btn" id="ovfWaBtn" target="_blank" rel="noopener noreferrer" href="' + WA + '">Continue on WhatsApp</a>' +
-            '<a class="ovf-visit" href="/#appointment">Or book a site visit / call →</a>' +
+            '<p class="ovf-foot"><button type="button" class="ovf-back" data-back="2">← Change your answers</button></p></div>' +
+            '<div class="ovf-step ovf-hidden" data-step="done">' +
+            '<p class="ovf-label">Received</p>' +
+            '<p class="ovf-q" id="ovfDoneTitle">Thank you — your details are with us.</p>' +
+            '<p class="ovf-note" id="ovfDoneSub">Tap below and the conversation continues on WhatsApp, with your amount and goal already written in. We will reply there with the full plan. If you would rather see the place first, book a site visit in Perinthalmanna — or call us and ask whatever you need to ask.</p>' +
+            '<a class="ovf-btn ovf-wa-btn" id="ovfWaBtn" target="_blank" rel="noopener noreferrer" href="' + WA + '">' + WA_SVG + '<span>Continue on WhatsApp</span></a>' +
+            '<p class="ovf-wa-num">+91 62385 98102 · we reply on WhatsApp</p>' +
+            '<div class="ovf-secondary">' +
+            '<a class="ovf-outline-btn" href="/#appointment">Book a site visit</a>' +
+            '<a class="ovf-outline-btn" href="tel:+917994971100">Call +91 79949 71100</a>' +
             '</div></div>' +
-            '<p class="ovf-foot" id="ovfSkip">Prefer to skip? <a id="ovfSkipWa" target="_blank" rel="noopener noreferrer" href="' + WA + '?text=' + encodeURIComponent('Hi, I\'m interested in Oval Palace Resort plans from ₹5 lakh. Please share details.') + '">Chat on WhatsApp directly</a></p>' +
-            '</div>';
+            '<p class="ovf-skip" id="ovfSkip">Would you rather skip the questions? <a id="ovfSkipWa" target="_blank" rel="noopener noreferrer" href="' + WA + '?text=' + encodeURIComponent('Hi, I\'m interested in Oval Palace Resort partnership plans from ₹5 lakh. Please share the details.') + '">Chat on WhatsApp directly →</a> &nbsp;·&nbsp; <a href="tel:+917994971100">Call +91 79949 71100</a></p>' +
+            '</div>' +
+            '<aside class="ovf-aside">' +
+            '<p class="ovf-label">Before you decide</p>' +
+            '<h3>What ₹5 lakh actually means here</h3>' +
+            '<p>One unit is the entry point. It does not buy you a room with your name on the door; it makes you a partner in the resort project, on the terms written in the agreement. Larger contributions take more units — ₹10 lakh is two units — and the illustration simply scales with the amount you put in.</p>' +
+            '<h3>About that 12%</h3>' +
+            '<p>The 12% a year is the targeted return. On ₹5 lakh that is ₹60,000 a year on paper. Targeted is not the same as guaranteed, and anyone who tells you otherwise about a resort is not being straight with you. What partners receive depends on how the resort performs, and the agreement governs how returns are calculated and paid. Ask us to walk you through that part before you sign anything.</p>' +
+            '<h3>If you are abroad</h3>' +
+            '<p>A good share of enquiries come from Malayalis in the Gulf and further away. Details, documents and questions can all be handled on WhatsApp and calls from where you live. When you are next in Kerala, come and see the site in Perinthalmanna, near the KCA cricket stadium, and meet the team in person.</p>' +
+            '<div class="ovf-ledger">' +
+            '<div><strong>4.9/5</strong><span>127 reviews</span></div>' +
+            '<div><strong>100+</strong><span>investors</span></div>' +
+            '<div><strong>₹5 lakh</strong><span>minimum · one unit</span></div>' +
+            '</div>' +
+            '<h3>What happens after you enquire</h3>' +
+            '<ol class="ovf-after">' +
+            '<li><span>1</span><p>We send the plan details for your amount on WhatsApp — contribution, targeted-return terms, lock-in and exit.</p></li>' +
+            '<li><span>2</span><p>We talk it through on a call, and arrange a site visit in Perinthalmanna if you want to see the place.</p></li>' +
+            '<li><span>3</span><p>You read the partnership agreement, take independent advice if you wish, and then decide. No payment is taken on this website.</p></li>' +
+            '</ol>' +
+            '</aside></div></div>';
         anchor.after(wrap);
 
         var card = wrap.querySelector('#ovfCard');
-        var dots = card.querySelectorAll('.ovf-dot');
-        var stepLabel = card.querySelector('.ovf-step-label');
         var summary = card.querySelector('#ovfSummary');
         var math = card.querySelector('#ovfMath');
 
         function renderSummary() {
-            var chips = [];
-            if (state.amount) chips.push(state.amount);
-            if (state.goal) chips.push(state.goal);
-            if (state.timeline) chips.push(state.timeline);
-            summary.innerHTML = chips.map(function (c) { return '<span class="ovf-sum-chip">' + esc(c) + '</span>'; }).join('');
-            summary.classList.toggle('show', chips.length > 0);
+            var parts = [];
+            if (state.amount) parts.push(state.amount);
+            if (state.goal) parts.push(state.goal);
+            if (state.timeline) parts.push(state.timeline);
+            summary.innerHTML = parts.length ? '<span>Your answers so far</span> ' + esc(parts.join(' · ')) : '';
+            summary.classList.toggle('show', parts.length > 0);
         }
         function show(step) {
             card.querySelectorAll('.ovf-step').forEach(function (el) {
                 el.classList.toggle('ovf-hidden', el.getAttribute('data-step') !== String(step));
             });
-            var n = step === 'done' ? 3 : step;
-            dots.forEach(function (d, i) { d.classList.toggle('on', i < n); });
-            stepLabel.textContent = step === 'done' ? 'Done' : 'Step ' + step + ' of 3';
+            if (step === 3 && state.amount) {
+                card.querySelector('#ovfSendPara').textContent =
+                    'Leave your name and WhatsApp number and we will send the full plan for ' + state.amount +
+                    ' — the contribution, the targeted-return terms, the lock-in and exit, and how a site visit works. ' +
+                    'If you are outside India, the same details come to you on WhatsApp and we can talk it through on a call.';
+            }
             renderSummary();
         }
         function startOnce() {
@@ -664,20 +719,25 @@ window.closeVideoModal = closeVideoModal;
                 var a = AMOUNTS.filter(function (x) { return x.id === btn.getAttribute('data-amount'); })[0];
                 state.amount = a.label; state.amountId = a.id;
                 card.querySelectorAll('[data-amount]').forEach(function (b) { b.classList.toggle('sel', b === btn); });
-                math.innerHTML = a.math + '<span class="ovf-disc">Illustration only — 12% targeted yield, not guaranteed. Actual returns depend on resort performance and partnership terms.</span>';
+                math.innerHTML = '<p class="ovf-math-label">At the targeted rate, ' + esc(a.label) + ' works out to</p>' +
+                    '<p class="ovf-math-big">' + esc(a.big) + '</p>' +
+                    '<p class="ovf-math-body">' + esc(a.body) + '</p>' +
+                    '<button type="button" class="ovf-btn" id="ovfMathContinue">Continue — your goal <span aria-hidden="true">→</span></button>';
                 math.classList.add('show');
+                card.querySelector('#ovfMathContinue').addEventListener('click', function () { show(2); });
                 fire('funnel_step', { page_path: window.location.pathname, funnel_page: page, step: 1, choice: a.label });
                 renderSummary();
-                setTimeout(function () { show(2); }, 1100);
             });
         });
         card.querySelectorAll('[data-goal]').forEach(function (btn) {
             btn.addEventListener('click', function () {
                 state.goal = btn.getAttribute('data-goal');
                 card.querySelectorAll('[data-goal]').forEach(function (b) { b.classList.toggle('sel', b === btn); });
-                card.querySelector('#ovfTimeline').classList.remove('ovf-hidden');
+                var tl = card.querySelector('#ovfTimeline');
+                tl.classList.remove('ovf-hidden');
                 fire('funnel_step', { page_path: window.location.pathname, funnel_page: page, step: 2, choice: state.goal });
                 renderSummary();
+                setTimeout(function () { tl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60);
             });
         });
         card.querySelectorAll('[data-time]').forEach(function (btn) {
@@ -686,7 +746,7 @@ window.closeVideoModal = closeVideoModal;
                 card.querySelectorAll('[data-time]').forEach(function (b) { b.classList.toggle('sel', b === btn); });
                 fire('funnel_step', { page_path: window.location.pathname, funnel_page: page, step: 2, choice: state.timeline });
                 renderSummary();
-                setTimeout(function () { show(3); }, 450);
+                setTimeout(function () { show(3); }, 550);
             });
         });
         card.querySelectorAll('[data-back]').forEach(function (btn) {
@@ -702,7 +762,7 @@ window.closeVideoModal = closeVideoModal;
             var status = card.querySelector('#ovfStatus');
             var submit = card.querySelector('#ovfSubmit');
             if (!name || phone.replace(/\D/g, '').length < 7) {
-                status.textContent = 'Please add your name and a valid WhatsApp number.';
+                status.textContent = 'Please add your name and a WhatsApp number we can reach you on.';
                 return;
             }
             submit.disabled = true;
@@ -711,7 +771,7 @@ window.closeVideoModal = closeVideoModal;
             var source = 'funnel-' + page;
             var extra = {
                 Amount: state.amount, Goal: state.goal, Timeline: state.timeline,
-                Message: 'ROI funnel: ' + state.amount + ' / ' + state.goal + ' / ' + state.timeline + ' — wants personalised projection on WhatsApp'
+                Message: 'ROI funnel: ' + state.amount + ' / ' + state.goal + ' / ' + state.timeline + ' — wants the full plan details on WhatsApp'
             };
             var attr = {};
             try { attr = JSON.parse(localStorage.getItem('ovalPalace_attribution') || '{}'); } catch (e) {}
@@ -735,15 +795,18 @@ window.closeVideoModal = closeVideoModal;
             if (stored) {
                 fire('funnel_complete', { page_path: window.location.pathname, funnel_page: page, amount: state.amount, goal: state.goal, timeline: state.timeline, lead_source: source });
                 fire('generate_lead', { lead_source: source, page_path: window.location.pathname, delivery_status: 'success', delivery_channel: 'api_lead' });
-                card.querySelector('#ovfDoneTitle').textContent = 'Done, ' + name.split(' ')[0] + ' — your projection is on its way.';
-                card.querySelector('#ovfDoneSub').textContent = 'For ' + state.amount + ' (' + state.goal.toLowerCase() + ', ' + state.timeline.toLowerCase() + '): tap below and we will continue on WhatsApp with your numbers.';
-                var waBtn = card.querySelector('#ovfWaBtn');
-                waBtn.href = waLink();
+                card.querySelector('#ovfDoneTitle').textContent = 'Thank you, ' + name.split(' ')[0] + ' — your details are with us.';
+                card.querySelector('#ovfDoneSub').textContent =
+                    'For ' + state.amount + ' (' + state.goal.toLowerCase() + ', ' + state.timeline.toLowerCase() + '): ' +
+                    'tap below and the conversation continues on WhatsApp, with your answers already written in. ' +
+                    'We will reply there with the full plan. If you would rather see the place first, book a site visit ' +
+                    'in Perinthalmanna — or call us and ask whatever you need to ask.';
+                card.querySelector('#ovfWaBtn').href = waLink();
                 card.querySelector('#ovfSkip').classList.add('ovf-hidden');
                 show('done');
             } else {
                 submit.disabled = false;
-                submit.textContent = 'Get my projection on WhatsApp';
+                submit.innerHTML = 'Send the details on WhatsApp <span aria-hidden="true">→</span>';
                 status.innerHTML = 'That did not go through — <a target="_blank" rel="noopener noreferrer" href="' + waLink() + '">send it on WhatsApp instead</a> or call <a href="tel:+917994971100">+91 79949 71100</a>.';
             }
         });
