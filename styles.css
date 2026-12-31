@@ -4311,3 +4311,15 @@ body.ovf-inview .chatbot-trigger,body.ovf-inview .whatsapp-float{opacity:0!impor
 .contact-form .form-group:nth-of-type(6){grid-column:1/-1}
 
 .mobile-menu{padding-top:104px}
+
+/* contact card padding fix 2026-12-31: icons were flush/clipped on card edge (unslop card bg, no padding) */
+.contact-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:28px}
+.contact-grid>*{align-self:stretch}
+.contact-info{padding:28px;box-sizing:border-box;justify-content:center;min-width:0}
+.contact-item{width:100%;min-width:0}
+.contact-item>div{min-width:0}
+.contact-socials{flex-wrap:wrap}
+@media (max-width:768px){
+  .contact-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .contact-info{padding:22px 20px}
+}
