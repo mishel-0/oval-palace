@@ -538,3 +538,214 @@ window.closeVideoModal = closeVideoModal;
         }
     });
 })();
+
+// ---- ROI funnel card 2026-12-31 ----
+// 3-tap micro-commitment funnel on home / resort-overview / nri-investment:
+// amount (instant targeted-return illustration) -> goal + timeline ->
+// name + phone last -> POST /api/lead (stored) -> Continue on WhatsApp
+// prefilled with the answers. Lead magnet: personalised projection on
+// WhatsApp. Skip-to-WhatsApp escape always visible. Facts are the
+// Mishel-confirmed ones only: 12% TARGETED yield (not guaranteed,
+// disclaimer adjacent to every number), 4.9/5 from 127 reviews,
+// 100+ investors, units from ₹5 lakh. No scarcity, no return guarantee.
+(function () {
+    var PAGES = { '/': 'home', '/index.html': 'home', '/resort-overview.html': 'resort-overview', '/nri-investment.html': 'nri-investment', '/resort-overview': 'resort-overview', '/nri-investment': 'nri-investment' };
+    var page = PAGES[window.location.pathname];
+    if (!page) return;
+    var WA = 'https://wa.me/916238598102';
+    var AMOUNTS = [
+        { id: '5l', label: '₹5 lakh', sub: '1 unit', math: '<strong>₹60,000/year</strong> targeted illustration<br>₹5,00,000 at 12% targeted p.a. ≈ ₹5,000/month' },
+        { id: '5-10l', label: '₹5–10 lakh', sub: '1–2 units', math: '<strong>₹60,000–₹1,20,000/year</strong> targeted illustration<br>at 12% targeted p.a. ≈ ₹5,000–₹10,000/month' },
+        { id: '10l+', label: '₹10 lakh+', sub: '2+ units', math: '<strong>₹1,20,000+/year</strong> targeted illustration<br>₹10,00,000+ at 12% targeted p.a. ≈ ₹10,000+/month' }
+    ];
+    var GOALS = ['Monthly income', 'Long-term growth', 'NRI investment'];
+    var TIMES = ['Now', '1–3 months', 'Researching'];
+    var state = { amount: '', amountId: '', goal: '', timeline: '', started: false };
+
+    function fire(name, params) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(Object.assign({ event: name }, params));
+        if (typeof gtag === 'function') {
+            gtag('event', name, Object.assign({ transport_type: 'beacon' }, params));
+        }
+    }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function waLink() {
+        var msg = 'Hi, I used the Oval Palace projection tool. Investment: ' + (state.amount || '₹5 lakh') +
+            '. Goal: ' + (state.goal || '—') + '. Timeline: ' + (state.timeline || '—') +
+            '. Please share my personalised projection details (12% targeted, not guaranteed) and the next steps.';
+        return WA + '?text=' + encodeURIComponent(msg);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (document.querySelector('.ovf-wrap')) return;
+        var anchor = document.querySelector('section.hero, section.page-hero, section.blog-hero');
+        if (!anchor) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'ovf-wrap';
+        wrap.innerHTML =
+            '<div class="ovf-card" id="ovfCard">' +
+            '<p class="ovf-eyebrow">60-second projection</p>' +
+            '<h2>What could your money do at Oval Palace?</h2>' +
+            '<p class="ovf-sub">Answer 3 taps and get your personalised projection on WhatsApp — plan details, targeted returns and next steps.</p>' +
+            '<p class="ovf-trust"><strong>4.9/5</strong> from 127 reviews · <strong>100+ investors</strong> · units from <strong>₹5 lakh</strong></p>' +
+            '<div class="ovf-progress" aria-hidden="true"><span class="ovf-dot on"></span><span class="ovf-dot"></span><span class="ovf-dot"></span><span class="ovf-step-label">Step 1 of 3</span></div>' +
+            '<div class="ovf-summary" id="ovfSummary"></div>' +
+            // Step 1: amount
+            '<div class="ovf-step" data-step="1"><p class="ovf-q">How much are you thinking of investing?</p>' +
+            '<div class="ovf-chips">' + AMOUNTS.map(function (a) {
+                return '<button type="button" class="ovf-chip" data-amount="' + a.id + '">' + a.label + '<small>' + a.sub + '</small></button>';
+            }).join('') + '</div>' +
+            '<div class="ovf-math" id="ovfMath" aria-live="polite"></div></div>' +
+            // Step 2: goal + timeline
+            '<div class="ovf-step ovf-hidden" data-step="2"><p class="ovf-q">What is your goal?</p>' +
+            '<div class="ovf-chips">' + GOALS.map(function (g) {
+                return '<button type="button" class="ovf-chip" data-goal="' + esc(g) + '">' + esc(g) + '</button>';
+            }).join('') + '</div>' +
+            '<div id="ovfTimeline" class="ovf-hidden"><p class="ovf-q" style="margin-top:20px">When are you thinking?</p>' +
+            '<div class="ovf-chips ovf-chips-3">' + TIMES.map(function (t) {
+                return '<button type="button" class="ovf-chip" data-time="' + esc(t) + '">' + esc(t) + '</button>';
+            }).join('') + '</div></div>' +
+            '<p class="ovf-foot"><button type="button" class="ovf-back" data-back="1">← Back</button></p></div>' +
+            // Step 3: name + phone last
+            '<div class="ovf-step ovf-hidden" data-step="3"><p class="ovf-q">Where should we send your projection?</p>' +
+            '<form class="ovf-form" id="ovfForm" novalidate>' +
+            '<label>Your name<input name="name" type="text" autocomplete="name" placeholder="e.g. Ahmed" required></label>' +
+            '<label>WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 …" required></label>' +
+            '<input class="hp-field" name="company_website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+            '<button type="submit" class="ovf-submit" id="ovfSubmit">Get my projection on WhatsApp</button>' +
+            '<p class="ovf-micro">We reply on WhatsApp with your projection. 12% is a targeted yield — a projection, not guaranteed.</p>' +
+            '<p class="ovf-status" id="ovfStatus" aria-live="polite"></p></form>' +
+            '<p class="ovf-foot"><button type="button" class="ovf-back" data-back="2">← Back</button></p></div>' +
+            // Success
+            '<div class="ovf-step ovf-hidden" data-step="done"><div class="ovf-success">' +
+            '<div class="ovf-check" aria-hidden="true">✓</div>' +
+            '<p class="ovf-q" id="ovfDoneTitle">Done — your projection is on its way.</p>' +
+            '<p class="ovf-sub" id="ovfDoneSub">Tap below and we will continue on WhatsApp with your numbers.</p>' +
+            '<a class="ovf-wa-btn" id="ovfWaBtn" target="_blank" rel="noopener noreferrer" href="' + WA + '">Continue on WhatsApp</a>' +
+            '<a class="ovf-visit" href="/#appointment">Or book a site visit / call →</a>' +
+            '</div></div>' +
+            '<p class="ovf-foot" id="ovfSkip">Prefer to skip? <a id="ovfSkipWa" target="_blank" rel="noopener noreferrer" href="' + WA + '?text=' + encodeURIComponent('Hi, I\'m interested in Oval Palace Resort plans from ₹5 lakh. Please share details.') + '">Chat on WhatsApp directly</a></p>' +
+            '</div>';
+        anchor.after(wrap);
+
+        var card = wrap.querySelector('#ovfCard');
+        var dots = card.querySelectorAll('.ovf-dot');
+        var stepLabel = card.querySelector('.ovf-step-label');
+        var summary = card.querySelector('#ovfSummary');
+        var math = card.querySelector('#ovfMath');
+
+        function renderSummary() {
+            var chips = [];
+            if (state.amount) chips.push(state.amount);
+            if (state.goal) chips.push(state.goal);
+            if (state.timeline) chips.push(state.timeline);
+            summary.innerHTML = chips.map(function (c) { return '<span class="ovf-sum-chip">' + esc(c) + '</span>'; }).join('');
+            summary.classList.toggle('show', chips.length > 0);
+        }
+        function show(step) {
+            card.querySelectorAll('.ovf-step').forEach(function (el) {
+                el.classList.toggle('ovf-hidden', el.getAttribute('data-step') !== String(step));
+            });
+            var n = step === 'done' ? 3 : step;
+            dots.forEach(function (d, i) { d.classList.toggle('on', i < n); });
+            stepLabel.textContent = step === 'done' ? 'Done' : 'Step ' + step + ' of 3';
+            renderSummary();
+        }
+        function startOnce() {
+            if (state.started) return;
+            state.started = true;
+            fire('funnel_start', { page_path: window.location.pathname, funnel_page: page });
+        }
+
+        card.querySelectorAll('[data-amount]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                startOnce();
+                var a = AMOUNTS.filter(function (x) { return x.id === btn.getAttribute('data-amount'); })[0];
+                state.amount = a.label; state.amountId = a.id;
+                card.querySelectorAll('[data-amount]').forEach(function (b) { b.classList.toggle('sel', b === btn); });
+                math.innerHTML = a.math + '<span class="ovf-disc">Illustration only — 12% targeted yield, not guaranteed. Actual returns depend on resort performance and partnership terms.</span>';
+                math.classList.add('show');
+                fire('funnel_step', { page_path: window.location.pathname, funnel_page: page, step: 1, choice: a.label });
+                renderSummary();
+                setTimeout(function () { show(2); }, 1100);
+            });
+        });
+        card.querySelectorAll('[data-goal]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                state.goal = btn.getAttribute('data-goal');
+                card.querySelectorAll('[data-goal]').forEach(function (b) { b.classList.toggle('sel', b === btn); });
+                card.querySelector('#ovfTimeline').classList.remove('ovf-hidden');
+                fire('funnel_step', { page_path: window.location.pathname, funnel_page: page, step: 2, choice: state.goal });
+                renderSummary();
+            });
+        });
+        card.querySelectorAll('[data-time]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                state.timeline = btn.getAttribute('data-time');
+                card.querySelectorAll('[data-time]').forEach(function (b) { b.classList.toggle('sel', b === btn); });
+                fire('funnel_step', { page_path: window.location.pathname, funnel_page: page, step: 2, choice: state.timeline });
+                renderSummary();
+                setTimeout(function () { show(3); }, 450);
+            });
+        });
+        card.querySelectorAll('[data-back]').forEach(function (btn) {
+            btn.addEventListener('click', function () { show(Number(btn.getAttribute('data-back'))); });
+        });
+
+        card.querySelector('#ovfForm').addEventListener('submit', async function (event) {
+            event.preventDefault();
+            var form = event.target;
+            if (form.querySelector('[name="company_website"]').value.trim() !== '') return;
+            var name = form.querySelector('[name="name"]').value.trim();
+            var phone = form.querySelector('[name="phone"]').value.trim();
+            var status = card.querySelector('#ovfStatus');
+            var submit = card.querySelector('#ovfSubmit');
+            if (!name || phone.replace(/\D/g, '').length < 7) {
+                status.textContent = 'Please add your name and a valid WhatsApp number.';
+                return;
+            }
+            submit.disabled = true;
+            submit.textContent = 'Sending…';
+            status.textContent = '';
+            var source = 'funnel-' + page;
+            var extra = {
+                Amount: state.amount, Goal: state.goal, Timeline: state.timeline,
+                Message: 'ROI funnel: ' + state.amount + ' / ' + state.goal + ' / ' + state.timeline + ' — wants personalised projection on WhatsApp'
+            };
+            var attr = {};
+            try { attr = JSON.parse(localStorage.getItem('ovalPalace_attribution') || '{}'); } catch (e) {}
+            attr.page_url = window.location.href;
+            attr.referrer = document.referrer || '';
+            var stored = false, leadId = '';
+            try {
+                var controller = new AbortController();
+                var timer = setTimeout(function () { controller.abort(); }, 8000);
+                var res = await fetch('/api/lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    signal: controller.signal,
+                    body: JSON.stringify(Object.assign(
+                        { name: name, email: '', phone: phone, source: source, extra: extra }, attr))
+                });
+                clearTimeout(timer);
+                var body = await res.json().catch(function () { return {}; });
+                if (res.ok && body.stored) { stored = true; leadId = body.id || body.lead_id || ''; }
+            } catch (e) { /* handled below */ }
+            if (stored) {
+                fire('funnel_complete', { page_path: window.location.pathname, funnel_page: page, amount: state.amount, goal: state.goal, timeline: state.timeline, lead_source: source });
+                fire('generate_lead', { lead_source: source, page_path: window.location.pathname, delivery_status: 'success', delivery_channel: 'api_lead' });
+                card.querySelector('#ovfDoneTitle').textContent = 'Done, ' + name.split(' ')[0] + ' — your projection is on its way.';
+                card.querySelector('#ovfDoneSub').textContent = 'For ' + state.amount + ' (' + state.goal.toLowerCase() + ', ' + state.timeline.toLowerCase() + '): tap below and we will continue on WhatsApp with your numbers.';
+                var waBtn = card.querySelector('#ovfWaBtn');
+                waBtn.href = waLink();
+                card.querySelector('#ovfSkip').classList.add('ovf-hidden');
+                show('done');
+            } else {
+                submit.disabled = false;
+                submit.textContent = 'Get my projection on WhatsApp';
+                status.innerHTML = 'That did not go through — <a target="_blank" rel="noopener noreferrer" href="' + waLink() + '">send it on WhatsApp instead</a> or call <a href="tel:+917994971100">+91 79949 71100</a>.';
+            }
+        });
+    });
+})();
