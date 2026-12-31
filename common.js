@@ -5,13 +5,27 @@
 
 // 1. ICON THROTTLING
 let lucideThrottleTimer;
+let lucideRetries = 0;
 function refreshIcons() {
-    if (typeof lucide === 'undefined') return;
+    // Guard: lucide comes from a deferred CDN script. If it is slow,
+    // blocked or failed, never throw (resort-overview inline script
+    // calls this before common.js even runs) — retry briefly, then
+    // give up silently; <i data-lucide> placeholders just stay empty.
+    if (typeof lucide === 'undefined' || !lucide.createIcons) {
+        if (lucideRetries < 10) {
+            lucideRetries++;
+            clearTimeout(lucideThrottleTimer);
+            lucideThrottleTimer = setTimeout(refreshIcons, 300);
+        }
+        return;
+    }
+    lucideRetries = 0;
     clearTimeout(lucideThrottleTimer);
     lucideThrottleTimer = setTimeout(() => {
-        lucide.createIcons();
+        try { lucide.createIcons(); } catch (e) { /* icons are decorative */ }
     }, 100);
 }
+window.refreshIcons = refreshIcons;
 
 // 2. NAVIGATION & NAVBAR
 function initNavbar() {
@@ -250,6 +264,18 @@ document.addEventListener('DOMContentLoaded', () => {
     initPerformanceHacks();
     refreshIcons();
 
+    // Mobile: any bare <table> scrolls inside a wrapper instead of
+    // widening the page (nri-investment/blog tables already wrapped).
+    document.querySelectorAll('table').forEach((table) => {
+        const parent = table.parentElement;
+        if (!parent || parent.classList.contains('table-wrapper') ||
+            parent.classList.contains('blog-table-scroll')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrapper';
+        parent.insertBefore(wrap, table);
+        wrap.appendChild(table);
+    });
+
     // Portal Logic: Move modal to body root to escape containment
     const videoModal = document.getElementById('videoModal');
     if (videoModal && videoModal.parentElement !== document.body) {
@@ -284,11 +310,15 @@ window.closeVideoModal = closeVideoModal;
     window.__ovalWaTracking = true;
     const pageTitle = (document.title || 'Oval Palace Resort').split('|')[0].trim();
     function fire(name, params) {
+        // 2026-12-30: fire BOTH paths. gtag event uses beacon transport so
+        // the hit survives the wa.me tab switch; the dataLayer push lets
+        // GTM (GTM-K2JPSNJF) trigger on the same event independently.
+        // Previously only one path fired, and whatsapp_click was absent
+        // from page HTML (it lives here), making audits look broken.
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(Object.assign({ event: name }, params));
         if (typeof gtag === 'function') {
-            gtag('event', name, params);
-        } else {
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push(Object.assign({ event: name }, params));
+            gtag('event', name, Object.assign({ transport_type: 'beacon' }, params));
         }
     }
     function sourceOf(link) {
@@ -306,7 +336,7 @@ window.closeVideoModal = closeVideoModal;
                 const existing = url.searchParams.get('text') || '';
                 if (!existing || /interested in (the NRI investment opportunity at )?Oval Palace/.test(existing)) {
                     url.searchParams.set('text',
-                        "Hi, I'm interested in Oval Palace Resort partnership plans. Please share details. (Page: " +
+                        "Hi, I'm interested in Oval Palace Resort partnership plans (units from \u20b95 lakh). Please share plan details and current availability. (Page: " +
                         pageTitle + ' \u2014 ' + window.location.pathname + ')');
                     link.href = url.toString();
                 }
@@ -337,7 +367,10 @@ window.closeVideoModal = closeVideoModal;
             page_path: window.location.pathname,
             page_title: pageTitle,
             link_source: sourceOf(link),
-            link_text: (link.textContent || '').trim().slice(0, 60)
+            link_text: (link.textContent || '').trim().slice(0, 60),
+            link_url: link.href,
+            cta_channel: isWa ? 'whatsapp' : 'call',
+            value: 1
         });
     });
 })();

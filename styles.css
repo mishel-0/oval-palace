@@ -3934,3 +3934,83 @@ a {
 .footer-socials-text{color:rgba(255,255,255,.65);font-size:.9rem;line-height:1.7;margin:8px 0}
 .footer-socials-text a{color:var(--text-gold,#C9A84C);text-decoration:none}
 .footer-socials-text a:hover{text-decoration:underline}
+
+
+/* ============================================================
+   mobile-fix 2026-12-30 (390px audit)
+   - sticky lead bar was 93px: "Book a consultation" wrapped to
+     2 lines (equal flex + 12px vertical padding). Now fixed
+     60px single line, wider book button, 44px tap height.
+   - chatbot trigger sat at bottom:84px, i.e. under the 93px
+     bar (overlap). Now clears the 60px bar by 12px.
+   - form inputs were 13.3-15.2px (iOS focus zoom) and some
+     <44px tall. Now 16px / min-height 44px on mobile.
+   - tables: scroll inside wrapper instead of pushing page.
+   - small footer/breadcrumb links get 44px tap height.
+   ============================================================ */
+@media (max-width: 768px) {
+    body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+
+    .sticky-lead-bar {
+        box-sizing: border-box;
+        height: calc(60px + env(safe-area-inset-bottom));
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+        align-items: stretch;
+    }
+    .sticky-lead-bar a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 4px;
+        white-space: nowrap;
+        font-size: 0.88rem;
+        line-height: 1.1;
+    }
+    .sticky-lead-bar .slb-call { flex: 0.8; }
+    .sticky-lead-bar .slb-wa { flex: 1.1; }
+    .sticky-lead-bar .slb-book { flex: 1.6; }
+
+    .chatbot-trigger {
+        bottom: calc(72px + env(safe-area-inset-bottom));
+        right: 16px;
+        width: 52px;
+        height: 52px;
+    }
+    .chatbot-window {
+        bottom: calc(134px + env(safe-area-inset-bottom));
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-height: calc(100dvh - 230px);
+    }
+
+    /* iOS zooms on focus below 16px; !important beats inline
+       font-size on e.g. the currency <select>. Honeypot stays
+       hidden via .hp-field (overflow hidden, offscreen). */
+    input, select, textarea { font-size: 16px !important; }
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    select, textarea { min-height: 44px; }
+    .hp-field input { min-height: 0; }
+
+    .table-wrapper, .blog-table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+        min-width: 0;
+    }
+    .table-wrapper table, .blog-table-scroll table { min-width: 540px; }
+
+    .footer-links a, .footer-bottom-links a,
+    .nap-footer a, .footer-socials-text a,
+    body .blog-breadcrumb a, .mobile-menu a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+    .mobile-menu a { display: flex; }
+}
+@media (max-width: 360px) {
+    .sticky-lead-bar a { font-size: 0.8rem; }
+    .sticky-lead-bar { gap: 6px; padding-left: 8px; padding-right: 8px; }
+}
