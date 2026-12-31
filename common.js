@@ -539,9 +539,9 @@ window.closeVideoModal = closeVideoModal;
     });
 })();
 
-// ---- Oval Palace enquiry, editorial redesign 2026-12-31 ----
-// Same flow as the 2026-12-31 funnel, presented as a printed resort
-// prospectus rather than a card of chips: amount (instant targeted-
+// ---- Oval Palace enquiry CARD 2026-12-31 ----
+// Mishel rejected the editorial panel: raised cream card, image header,
+// lots of plain text, selectable rows. Same flow as PR#25: amount (instant targeted-
 // return illustration, disclaimer adjacent) -> goal + timeline ->
 // name + phone last -> POST /api/lead (stored) -> Continue on WhatsApp
 // prefilled with the answers, plus site-visit / call options.
@@ -555,25 +555,25 @@ window.closeVideoModal = closeVideoModal;
     var WA = 'https://wa.me/916238598102';
     var WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.83 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.44c.27-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.14.11.31.02.5-.09.19-.14.31-.27.47-.14.17-.29.37-.41.5-.14.14-.29.29-.12.57.16.29.73 1.2 1.57 1.95 1.08.96 1.99 1.26 2.28 1.4.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.64-.14.26.09 1.66.78 1.94.93.29.14.48.21.55.33.07.12.07.68-.16 1.36z"/></svg>';
     var AMOUNTS = [
-        { id: '5l', label: '₹5 lakh', desc: 'One unit — the entry point. Most people start by asking what this amount works out to, so we will show you below.',
+        { id: '5l', label: '₹5 lakh', desc: 'One partnership unit — the entry point, and where most people start. Tap it and we will show you, right here, what this amount works out to at the targeted rate.',
           big: '₹60,000 a year',
           body: 'That is ₹5,00,000 at the targeted 12% a year — roughly ₹5,000 a month on paper. Targeted means it is the figure the project is aiming for, not a guaranteed payment: what partners actually receive depends on how the resort performs, under the terms in the partnership agreement.' },
-        { id: '5-10l', label: '₹5–10 lakh', desc: 'One to two units, for a larger share in the partnership from the start.',
+        { id: '5-10l', label: '₹5–10 lakh', desc: 'One to two units, for a larger share in the partnership from the start. The illustration below shows the range, and we will work out your exact figure on WhatsApp.',
           big: '₹60,000–₹1,20,000 a year',
           body: 'That is the range at the targeted 12% a year — roughly ₹5,000–₹10,000 a month on paper, depending on the exact amount. Targeted means it is the figure the project is aiming for, not a guaranteed payment: what partners actually receive depends on how the resort performs, under the terms in the partnership agreement.' },
-        { id: '10l+', label: '₹10 lakh or more', desc: 'Two units and above. Tell us the figure you have in mind and we will work it out with you properly.',
+        { id: '10l+', label: '₹10 lakh or more', desc: 'Two units and above. Tell us the figure you have in mind and we will work it out with you properly — amount, terms and what it means for you, in writing.',
           big: '₹1,20,000+ a year',
           body: 'That is ₹10,00,000 and above at the targeted 12% a year — roughly ₹10,000 or more a month on paper. Targeted means it is the figure the project is aiming for, not a guaranteed payment: what partners actually receive depends on how the resort performs, under the terms in the partnership agreement.' }
     ];
     var GOALS = [
-        { label: 'Monthly income', desc: 'A regular income from your contribution matters more to you than waiting for one payout at the end.' },
-        { label: 'Long-term growth', desc: 'You are comfortable leaving the money in for a few years while the resort business builds.' },
-        { label: 'NRI investment', desc: 'You earn outside India and want a documented investment back home in Kerala that you can follow from abroad.' }
+        { label: 'Monthly income', desc: 'A regular income from your contribution matters more to you than waiting for one payout at the end. We will explain how returns are calculated and paid under the agreement.' },
+        { label: 'Long-term growth', desc: 'You are comfortable leaving the money in for a few years while the resort business builds, and you want the lock-in and exit terms explained clearly before you decide.' },
+        { label: 'NRI investment', desc: 'You earn outside India and want a documented investment back home in Kerala — one you can follow from abroad on WhatsApp and calls, and visit when you are next home.' }
     ];
     var TIMES = [
-        { label: 'Now', desc: 'The funds are ready. Send the full details and I will read them properly.' },
-        { label: '1–3 months', desc: 'I am planning this in the coming weeks and want to compare before I decide.' },
-        { label: 'Researching', desc: 'I am still reading and checking. Send the details — there is no rush from my side.' }
+        { label: 'Now', desc: 'The funds are ready. Send the full details for my amount and I will read them properly, then talk it through with you before anything is signed.' },
+        { label: '1–3 months', desc: 'I am planning this in the coming weeks. Send the details now so I can compare properly and ask my questions before I decide.' },
+        { label: 'Researching', desc: 'I am still reading and checking. Send the details anyway — there is no rush from my side, and I would rather understand it fully first.' }
     ];
     var state = { amount: '', amountId: '', goal: '', timeline: '', started: false };
 
@@ -593,7 +593,7 @@ window.closeVideoModal = closeVideoModal;
     }
     function row(num, title, desc, attr) {
         return '<button type="button" class="ovf-row" ' + attr + '>' +
-            '<span class="ovf-num" aria-hidden="true">' + num + '</span>' +
+            '<span class="ovf-radio" aria-hidden="true"></span>' +
             '<span class="ovf-row-text"><span class="ovf-row-title">' + esc(title) + '</span>' +
             '<span class="ovf-row-desc">' + esc(desc) + '</span></span>' +
             '<span class="ovf-arrow" aria-hidden="true">→</span></button>';
@@ -607,18 +607,27 @@ window.closeVideoModal = closeVideoModal;
         wrap.className = 'ovf-wrap';
         wrap.innerHTML =
             '<div class="ovf-card" id="ovfCard">' +
-            '<div class="ovf-head">' +
+            '<div class="ovf-media">' +
+            '<img src="images/hero-1.webp" alt="Oval Palace Resort, Perinthalmanna, Kerala" loading="lazy" width="1550" height="1080" decoding="async">' +
+            '<p class="ovf-badge">Partnership units · from ₹5 lakh</p>' +
+            '<p class="ovf-media-cap"><strong>Oval Palace Resort</strong> &nbsp;·&nbsp; Perinthalmanna, near KCA &nbsp;·&nbsp; a Nalakath Holdings project</p>' +
+            '</div>' +
+            '<div class="ovf-body">' +
             '<p class="ovf-eyebrow">Oval Palace Resort · Perinthalmanna, near KCA</p>' +
             '<h2>A share in a Perinthalmanna resort, <em>from ₹5 lakh.</em></h2>' +
-            '<p class="ovf-lede">Oval Palace Resort is a Nalakath Holdings hospitality project in Perinthalmanna, near the KCA cricket stadium. Partners do not buy a room to run themselves. They take units in the partnership, and the contribution, the return terms, the lock-in and the exit are set out in the partnership agreement — which you read in full before any money moves.</p>' +
-            '<p class="ovf-trust"><strong>4.9/5</strong> from 127 reviews &nbsp;·&nbsp; <strong>100+ investors</strong> &nbsp;·&nbsp; entry from <strong>₹5 lakh</strong></p>' +
+            '<p class="ovf-lede">Oval Palace Resort is a <strong>Nalakath Holdings</strong> hospitality project in Perinthalmanna, near the KCA cricket stadium. Partners here do not buy a room and run it themselves. They take <strong>units in the partnership</strong> — one unit starts at ₹5 lakh — and everything that matters is written down before any money moves: your contribution, how the targeted return is worked out, the lock-in, and how you exit. You read the partnership agreement in full, ask every question you have, and only then decide.</p>' +
+            '<p class="ovf-lede">This short enquiry does one thing: it tells us the amount you are considering and what you want from it, so the details we send you on WhatsApp are for <strong>your</strong> figure — not a generic brochure. No payment is taken on this page, and nothing is decided here. If you would rather see the place first, you can book a site visit in Perinthalmanna or simply call us.</p>' +
+            '<div class="ovf-trust">' +
+            '<div><strong>4.9/5</strong><span>from 127 reviews</span></div>' +
+            '<div><strong>100+</strong><span>investors</span></div>' +
+            '<div><strong>₹5 lakh</strong><span>minimum · one unit</span></div>' +
             '</div>' +
-            '<div class="ovf-grid"><div class="ovf-main">' +
+            '<div class="ovf-main">' +
             '<div class="ovf-summary" id="ovfSummary"></div>' +
             '<div class="ovf-step" data-step="1">' +
             '<p class="ovf-label">First — the amount</p>' +
             '<p class="ovf-q">How much were you thinking of putting in?</p>' +
-            '<p class="ovf-note">Choose the closest figure. We will show you what it works out to at the targeted rate, then send the full plan for that amount on WhatsApp.</p>' +
+            '<p class="ovf-note">Choose the closest figure. We will immediately show you what it works out to at the targeted 12% a year — with the honest explanation right next to it — and then send the full plan for that amount on WhatsApp. You are not committing to anything by tapping an amount.</p>' +
             '<div class="ovf-rows">' + AMOUNTS.map(function (a, i) {
                 return row('0' + (i + 1), a.label, a.desc, 'data-amount="' + a.id + '"');
             }).join('') + '</div>' +
@@ -626,12 +635,14 @@ window.closeVideoModal = closeVideoModal;
             '<div class="ovf-step ovf-hidden" data-step="2">' +
             '<p class="ovf-label">Then — what you want from it</p>' +
             '<p class="ovf-q">What are you hoping this money does for you?</p>' +
+            '<p class="ovf-note">This changes what we send you and what we talk through first. There is no wrong answer — pick the one closest to your thinking today, and tell us the rest on WhatsApp.</p>' +
             '<div class="ovf-rows">' + GOALS.map(function (g, i) {
                 return row('0' + (i + 1), g.label, g.desc, 'data-goal="' + esc(g.label) + '"');
             }).join('') + '</div>' +
             '<div id="ovfTimeline" class="ovf-hidden">' +
             '<p class="ovf-label ovf-label-gap">And when?</p>' +
             '<p class="ovf-q">When were you thinking of deciding?</p>' +
+            '<p class="ovf-note">Honestly is fine. If you are only researching, say so — we will send the details and leave the pace to you.</p>' +
             '<div class="ovf-rows">' + TIMES.map(function (t, i) {
                 return row('0' + (i + 1), t.label, t.desc, 'data-time="' + esc(t.label) + '"');
             }).join('') + '</div></div>' +
@@ -640,13 +651,19 @@ window.closeVideoModal = closeVideoModal;
             '<p class="ovf-label">Finally — where to send it</p>' +
             '<p class="ovf-q">Where should we send the details?</p>' +
             '<p class="ovf-note" id="ovfSendPara">Leave your name and WhatsApp number and we will send the full plan — the contribution, the targeted-return terms, the lock-in and exit, and how a site visit works. If you are outside India, the same details come to you on WhatsApp and we can talk it through on a call.</p>' +
+            '<div class="ovf-get"><h3>What you will get on WhatsApp</h3><ul>' +
+            '<li><strong>Your personalised illustration</strong> — what your amount works out to at the targeted 12% a year, explained in plain words, with what “targeted” really means.</li>' +
+            '<li><strong>The full partnership details</strong> — contribution, return terms, lock-in and exit, so you can read everything before any decision.</li>' +
+            '<li><strong>Site-visit and call options</strong> — come and see the resort in Perinthalmanna, near KCA, or talk it through on a call first. Your choice.</li>' +
+            '<li><strong>Answers if you are abroad</strong> — how the process works from where you live, handled on WhatsApp and calls, step by step.</li>' +
+            '</ul></div>' +
             '<form class="ovf-form" id="ovfForm" novalidate>' +
             '<label>Your name<input name="name" type="text" autocomplete="name" placeholder="Your full name" required></label>' +
             '<label>WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 …" required></label>' +
-            '<span class="ovf-hint">Add your country code if you are writing from abroad.</span>' +
+            '<span class="ovf-hint">Add your country code if you are writing from abroad — we reply on WhatsApp.</span>' +
             '<input class="hp-field" name="company_website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
             '<button type="submit" class="ovf-btn" id="ovfSubmit">Send the details on WhatsApp <span aria-hidden="true">→</span></button>' +
-            '<p class="ovf-micro">No payment is taken here, and nothing is decided on this page. <strong>4.9/5</strong> from 127 reviews · <strong>100+ investors</strong> · from <strong>₹5 lakh</strong>. Read the agreement and take your time before you decide.</p>' +
+            '<p class="ovf-micro">No payment is taken here, and nothing is decided on this page. The 12% a year is <strong>targeted, not guaranteed</strong> — what partners receive depends on how the resort performs, under the partnership agreement. <strong>4.9/5</strong> from 127 reviews · <strong>100+ investors</strong> · from <strong>₹5 lakh</strong>. Read the agreement and take your time before you decide.</p>' +
             '<p class="ovf-status" id="ovfStatus" aria-live="polite"></p></form>' +
             '<p class="ovf-foot"><button type="button" class="ovf-back" data-back="2">← Change your answers</button></p></div>' +
             '<div class="ovf-step ovf-hidden" data-step="done">' +
@@ -655,32 +672,36 @@ window.closeVideoModal = closeVideoModal;
             '<p class="ovf-note" id="ovfDoneSub">Tap below and the conversation continues on WhatsApp, with your amount and goal already written in. We will reply there with the full plan. If you would rather see the place first, book a site visit in Perinthalmanna — or call us and ask whatever you need to ask.</p>' +
             '<a class="ovf-btn ovf-wa-btn" id="ovfWaBtn" target="_blank" rel="noopener noreferrer" href="' + WA + '">' + WA_SVG + '<span>Continue on WhatsApp</span></a>' +
             '<p class="ovf-wa-num">+91 62385 98102 · we reply on WhatsApp</p>' +
+            '<p class="ovf-btn-trust"><strong>4.9/5</strong> from 127 reviews · <strong>100+ investors</strong> · 12% targeted, not guaranteed</p>' +
             '<div class="ovf-secondary">' +
             '<a class="ovf-outline-btn" href="/#appointment">Book a site visit</a>' +
             '<a class="ovf-outline-btn" href="tel:+917994971100">Call +91 79949 71100</a>' +
             '</div></div>' +
-            '<p class="ovf-skip" id="ovfSkip">Would you rather skip the questions? <a id="ovfSkipWa" target="_blank" rel="noopener noreferrer" href="' + WA + '?text=' + encodeURIComponent('Hi, I\'m interested in Oval Palace Resort partnership plans from ₹5 lakh. Please share the details.') + '">Chat on WhatsApp directly →</a> &nbsp;·&nbsp; <a href="tel:+917994971100">Call +91 79949 71100</a></p>' +
             '</div>' +
-            '<aside class="ovf-aside">' +
-            '<p class="ovf-label">Before you decide</p>' +
+            '<div class="ovf-reading">' +
+            '<p class="ovf-label">Before you decide — read this first</p>' +
             '<h3>What ₹5 lakh actually means here</h3>' +
-            '<p>One unit is the entry point. It does not buy you a room with your name on the door; it makes you a partner in the resort project, on the terms written in the agreement. Larger contributions take more units — ₹10 lakh is two units — and the illustration simply scales with the amount you put in.</p>' +
+            '<p>One unit is the entry point. It does not buy you a room with your name on the door, and you are not expected to run anything. It makes you a <strong>partner in the resort project</strong>, on the terms written in the partnership agreement. Larger contributions take more units — ₹10 lakh is two units — and the illustration simply scales with the amount you put in. Whatever amount you choose above, the full terms for that amount are what we send you, in writing, before you decide anything.</p>' +
             '<h3>About that 12%</h3>' +
-            '<p>The 12% a year is the targeted return. On ₹5 lakh that is ₹60,000 a year on paper. Targeted is not the same as guaranteed, and anyone who tells you otherwise about a resort is not being straight with you. What partners receive depends on how the resort performs, and the agreement governs how returns are calculated and paid. Ask us to walk you through that part before you sign anything.</p>' +
+            '<p>The 12% a year is the <strong>targeted</strong> return. On ₹5 lakh that is ₹60,000 a year on paper — roughly ₹5,000 a month. Targeted is not the same as guaranteed, and anyone who promises you a guaranteed return from a resort is not being straight with you. What partners actually receive depends on how the resort performs, and the agreement governs how returns are calculated and paid. So ask us to walk you through that part slowly, read it yourself, and take independent advice if you wish. We would rather you understood it fully than signed quickly.</p>' +
             '<h3>If you are abroad</h3>' +
-            '<p>A good share of enquiries come from Malayalis in the Gulf and further away. Details, documents and questions can all be handled on WhatsApp and calls from where you live. When you are next in Kerala, come and see the site in Perinthalmanna, near the KCA cricket stadium, and meet the team in person.</p>' +
-            '<div class="ovf-ledger">' +
-            '<div><strong>4.9/5</strong><span>127 reviews</span></div>' +
-            '<div><strong>100+</strong><span>investors</span></div>' +
-            '<div><strong>₹5 lakh</strong><span>minimum · one unit</span></div>' +
-            '</div>' +
+            '<p>A good share of enquiries come from Malayalis in the Gulf and further away, who want something documented back home in Kerala. Details, documents and questions can all be handled on WhatsApp and calls from where you live — you do not need to fly down to understand the plan. And when you are next in Kerala, come and see the site in Perinthalmanna, near the KCA cricket stadium, and meet the team in person before you decide.</p>' +
             '<h3>What happens after you enquire</h3>' +
             '<ol class="ovf-after">' +
-            '<li><span>1</span><p>We send the plan details for your amount on WhatsApp — contribution, targeted-return terms, lock-in and exit.</p></li>' +
-            '<li><span>2</span><p>We talk it through on a call, and arrange a site visit in Perinthalmanna if you want to see the place.</p></li>' +
-            '<li><span>3</span><p>You read the partnership agreement, take independent advice if you wish, and then decide. No payment is taken on this website.</p></li>' +
+            '<li><span>1</span><p><strong>We send your plan details on WhatsApp</strong> — the illustration for your amount, the contribution, the targeted-return terms, the lock-in and the exit. Read it at your own pace.</p></li>' +
+            '<li><span>2</span><p><strong>We talk it through</strong> — on a call, or in person on a site visit in Perinthalmanna if you want to see the place and ask your questions face to face.</p></li>' +
+            '<li><span>3</span><p><strong>You decide, in your own time.</strong> Read the partnership agreement, take independent advice if you wish, and then decide. No payment is taken on this website.</p></li>' +
             '</ol>' +
-            '</aside></div></div>';
+            '<div class="ovf-dev">' +
+            '<p class="ovf-label">The people behind it</p>' +
+            '<h3>Nalakath Holdings, Perinthalmanna</h3>' +
+            '<p>Oval Palace Resort is a Nalakath Holdings project in Perinthalmanna, near the KCA cricket stadium — a real place you can visit, run by a team you can meet and call. If anything in the plan is unclear, ask us directly on WhatsApp or on a call; a straight answer before you invest is worth more than a polished page.</p>' +
+            '<div class="ovf-dev-stats"><span><strong>4.9/5</strong> · 127 reviews</span><span><strong>100+</strong> investors</span><span>Units from <strong>₹5 lakh</strong></span><span>Perinthalmanna, near KCA</span></div>' +
+            '</div>' +
+            '<p class="ovf-skip" id="ovfSkip">Would you rather skip the questions and just talk to us? <a id="ovfSkipWa" target="_blank" rel="noopener noreferrer" href="' + WA + '?text=' + encodeURIComponent('Hi, I\'m interested in Oval Palace Resort partnership plans from ₹5 lakh. Please share the details.') + '">Chat on WhatsApp directly →</a> &nbsp;·&nbsp; <a href="tel:+917994971100">Call +91 79949 71100</a></p>' +
+            '</div>' +
+            '</div></div>';
+
         anchor.after(wrap);
 
         var card = wrap.querySelector('#ovfCard');
@@ -722,7 +743,8 @@ window.closeVideoModal = closeVideoModal;
                 math.innerHTML = '<p class="ovf-math-label">At the targeted rate, ' + esc(a.label) + ' works out to</p>' +
                     '<p class="ovf-math-big">' + esc(a.big) + '</p>' +
                     '<p class="ovf-math-body">' + esc(a.body) + '</p>' +
-                    '<button type="button" class="ovf-btn" id="ovfMathContinue">Continue — your goal <span aria-hidden="true">→</span></button>';
+                    '<button type="button" class="ovf-btn" id="ovfMathContinue">Continue — your goal <span aria-hidden="true">→</span></button>' +
+                    '<p class="ovf-btn-trust">12% is <strong>targeted, not guaranteed</strong> · <strong>4.9/5</strong> from 127 reviews · <strong>100+ investors</strong></p>';
                 math.classList.add('show');
                 card.querySelector('#ovfMathContinue').addEventListener('click', function () { show(2); });
                 fire('funnel_step', { page_path: window.location.pathname, funnel_page: page, step: 1, choice: a.label });
