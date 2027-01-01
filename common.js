@@ -151,6 +151,7 @@ function initVideoObserver() {
                         const loader = video.closest('.reel-card, .insight-video-wrap, .ig-post, .gallery-video-card, .site-card')?.querySelector('.video-loader');
                         if (loader) loader.classList.add('hidden');
                         video.classList.add('loaded');
+                        document.querySelectorAll('video').forEach(v => { if (v !== video && !v.paused) v.pause(); });
                         video.play().catch(() => {});
                     }, { once: true });
 
@@ -159,8 +160,9 @@ function initVideoObserver() {
                         if (loader) loader.classList.add('hidden');
                         video.classList.add('load-error');
                     }, { once: true });
-                } else {
-                    // B. Auto-play when visible
+                } else if (video.hasAttribute('src') || video.querySelector('source[src]')) {
+                    // B. Auto-play when visible (only one at a time)
+                    document.querySelectorAll('video').forEach(v => { if (v !== video && !v.paused) v.pause(); });
                     video.play().catch(() => {});
                 }
             } else {
@@ -175,8 +177,8 @@ function initVideoObserver() {
         rootMargin: '100px 0px 100px 0px' // Load/play slightly before/after screen bounds
     });
 
-    // Observe all videos on the page
-    document.querySelectorAll('video').forEach(video => {
+    // Observe videos (skip modal player + poster-only duplicates); one plays at a time
+    document.querySelectorAll('video:not(#modalVideo):not([data-no-autoplay])').forEach(video => {
         videoObserver.observe(video);
     });
 

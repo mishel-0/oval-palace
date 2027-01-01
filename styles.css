@@ -4323,3 +4323,71 @@ body.ovf-inview .chatbot-trigger,body.ovf-inview .whatsapp-float{opacity:0!impor
   .contact-grid{grid-template-columns:minmax(0,1fr);gap:20px}
   .contact-info{padding:22px 20px}
 }
+
+/* ===== whole-site fix 2027-01-01 (agency audit P0-P3) ===== */
+html,body{overflow-x:clip}
+[id]{scroll-margin-top:112px}
+@media(max-width:768px){[id]{scroll-margin-top:100px}}
+/* navbar logo never clipped in scrolled state */
+.navbar .container{align-items:center}
+.navbar.scrolled .nav-logo-img{height:64px;width:auto;object-fit:contain}
+@media(max-width:768px){.navbar.scrolled .nav-logo-img{height:56px}}
+/* mobile menu contained off-canvas (overflow residue) */
+.mobile-menu{right:0;transform:translateX(105%);visibility:hidden;transition:transform .4s cubic-bezier(.4,0,.2,1),visibility 0s .4s;max-width:min(320px,92vw);box-sizing:border-box}
+.mobile-menu.active{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+/* headings: no dropcap, clean wrap */
+h1::first-letter,h2::first-letter,h3::first-letter{font-size:inherit;float:none;line-height:inherit}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word}
+/* CTA buttons: icon inline left, text centred, equal heights in every group */
+.btn-primary,.btn-secondary,.nav-cta,.plan-book-btn,.wa-btn,.call-btn,.wa-cta-btn,.mobile-wa-hero,.btn-instagram,.mm-wa,.mm-call,.enquiry-submit,.reel-follow-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-align:center;line-height:1.25;min-height:52px;box-sizing:border-box}
+.btn-primary svg,.btn-secondary svg,.nav-cta svg,.plan-book-btn svg,.wa-btn svg,.call-btn svg,.wa-cta-btn svg,.btn-instagram svg,.enquiry-submit svg{flex:none;width:19px;height:19px}
+.hero-ctas,.cta-banner-buttons{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;justify-content:center}
+.hero-ctas>*{flex:1 1 220px;max-width:340px}
+.cta-banner-buttons>*{flex:1 1 230px;max-width:340px}
+.blog-cta .wa-btn,.blog-cta .call-btn{vertical-align:top}
+@media(max-width:639px){.blog-cta .wa-btn,.blog-cta .call-btn{display:flex;width:100%;max-width:420px;margin:0 auto 12px}}
+.wa-cta-block p:has(.wa-cta-btn){display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.wa-cta-block .wa-cta-btn{flex:1 1 210px;max-width:320px;margin:0}
+.plans-grid,.plans-row-2{align-items:stretch}
+.plan-card{display:flex;flex-direction:column}
+.plan-card .plan-book-btn{margin-top:auto;width:100%}
+/* plan targeted notes */
+.plan-target-note{font-size:.8rem;font-weight:600;color:var(--gold,#C9A84C);margin:2px 0 8px}
+.plans-target-note{max-width:760px;margin:22px auto 0;text-align:center;font-size:.86rem;line-height:1.6;color:rgba(255,255,255,.62)}
+.modal-target-note{font-size:.84rem;line-height:1.55;color:rgba(255,255,255,.68);margin:12px 0 4px}
+/* footer: email never clipped, columns/tap targets, chatbot clearance */
+.footer{padding-bottom:88px}
+.footer-grid>*{min-width:0}
+.footer-links li{display:flex;align-items:flex-start;gap:8px}
+.footer-links li svg{flex:none;margin-top:3px}
+.footer-links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding-block:4px;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.footer-links a:hover{padding-left:0}
+.footer-bottom{padding-right:84px}
+.footer-bottom-links a,.nap-footer a{display:inline-flex;align-items:center;min-height:40px;padding-block:4px}
+@media(max-width:768px){
+  .footer{padding-bottom:150px}
+  .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 22px}
+  .footer-brand{grid-column:1/-1}
+  .footer-bottom{padding-right:0}
+  body{padding-bottom:64px}
+}
+/* chatbot/floats clear of contact form end + footer text */
+.contact{padding-bottom:110px}
+@media(max-width:768px){.contact{padding-bottom:120px}}
+/* CTA banner: content never clipped */
+.cta-banner{height:auto;min-height:0;overflow:visible;contain:none}
+.cta-banner::before{max-width:100vw}
+/* videos: poster fills card, no black void; duplicate insight = poster + play */
+.reel-card video,.insight-video-wrap video,.moment-item video{width:100%;height:100%;object-fit:cover;display:block;background:#1c1a18}
+.insight-video-wrap .video-loader{display:none}
+.moment-item{position:relative}
+/* tap targets + funnel labels (P3, safe sizes) */
+.footer-links a,.mobile-menu ul a{min-height:44px}
+.nav-links a{display:inline-flex;align-items:center;min-height:40px}
+.ovf-trust div,.ovf-row-desc{font-size:max(.8rem,12.5px)}
+@media(max-width:768px){.mm-head{font-size:.72rem}}
+/* currency selector icon inline with label */
+label[for="currencySelector"]{display:inline-flex;align-items:center;gap:7px}
+label[for="currencySelector"] svg{flex:none}
+@media(max-width:768px){.hero-ctas,.cta-banner-buttons{flex-direction:column;align-items:stretch}.hero-ctas>*,.cta-banner-buttons>*{flex:none;width:100%;max-width:none;min-height:54px}}
+@media(max-width:768px){.hero-ctas,.cta-banner-buttons{display:grid;grid-auto-rows:1fr}.hero-ctas>*,.cta-banner-buttons>*{height:100%}}
