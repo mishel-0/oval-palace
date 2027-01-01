@@ -99,3 +99,10 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 }
 
 .blog-hero{background:transparent!important}
+
+/* whole-site fix 2027-01-01: related excerpt ellipsis, CTA equal heights, footer clearance */
+.blog-card2 .ex{flex:none;line-clamp:3;-webkit-line-clamp:3;text-overflow:ellipsis}
+.blog-card2-body .meta{margin-top:auto}
+.blog-cta .wa-btn,.blog-cta .call-btn{justify-content:center;gap:9px;text-align:center}
+.blog-index-grid .blog-card2 .blog-img,.blog-featured .blog-img{background-size:cover;background-position:center}
+@media(max-width:639px){body{padding-bottom:76px}}

@@ -904,12 +904,12 @@ const CALC_MIN = 500000;
 const CALC_MAX = 10000000;
 
 const CALC_PLANS = [
-    { units: 1, monthly: 5000, total: 500000, label: '1 Unit — ₹5,000/month', totalLabel: '₹5 Lakh' },
-    { units: 2, monthly: 10000, total: 1000000, label: '2 Units — ₹10,000/month', totalLabel: '₹10 Lakh' },
-    { units: 4, monthly: 20000, total: 2000000, label: '4 Units — ₹20,000/month', totalLabel: '₹20 Lakh' },
-    { units: 10, monthly: 50000, total: 5000000, label: '10 Units — ₹50,000/month', totalLabel: '₹50 Lakh' },
-    { units: 15, monthly: 75000, total: 7500000, label: '15 Units — ₹75,000/month', totalLabel: '₹75 Lakh' },
-    { units: 20, monthly: 100000, total: 10000000, label: '20 Units — ₹1,00,000/month', totalLabel: '₹1 Crore' }
+    { units: 1, monthly: 5000, total: 500000, label: '1 Unit — ₹5,000/month (targeted, not guaranteed)', totalLabel: '₹5 Lakh' },
+    { units: 2, monthly: 10000, total: 1000000, label: '2 Units — ₹10,000/month (targeted, not guaranteed)', totalLabel: '₹10 Lakh' },
+    { units: 4, monthly: 20000, total: 2000000, label: '4 Units — ₹20,000/month (targeted, not guaranteed)', totalLabel: '₹20 Lakh' },
+    { units: 10, monthly: 50000, total: 5000000, label: '10 Units — ₹50,000/month (targeted, not guaranteed)', totalLabel: '₹50 Lakh' },
+    { units: 15, monthly: 75000, total: 7500000, label: '15 Units — ₹75,000/month (targeted, not guaranteed)', totalLabel: '₹75 Lakh' },
+    { units: 20, monthly: 100000, total: 10000000, label: '20 Units — ₹1,00,000/month (targeted, not guaranteed)', totalLabel: '₹1 Crore' }
 ];
 
 let calcDebounce;
