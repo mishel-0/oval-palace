@@ -14,11 +14,6 @@
       "permanent": true
     },
     {
-      "source": "/favicon.ico",
-      "destination": "/images/favicon-32.png",
-      "permanent": false
-    },
-    {
       "source": "/videos/resort-preview.mp4",
       "destination": "https://media.githubusercontent.com/media/mishel-0/oval-palace/main/videos/resort-preview.mp4",
       "permanent": false
@@ -85,6 +80,49 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    },
+    {
+      "source": "/(favicon.ico|apple-touch-icon.png|site.webmanifest)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/favicon?f=ico"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/api/favicon?f=180"
+    },
+    {
+      "source": "/images/favicon-dark-16.png",
+      "destination": "/api/favicon?f=16"
+    },
+    {
+      "source": "/images/favicon-dark-32.png",
+      "destination": "/api/favicon?f=32"
+    },
+    {
+      "source": "/images/favicon-dark-48.png",
+      "destination": "/api/favicon?f=48"
+    },
+    {
+      "source": "/images/apple-touch-icon-dark.png",
+      "destination": "/api/favicon?f=180"
+    },
+    {
+      "source": "/images/icon-dark-192.png",
+      "destination": "/api/favicon?f=192"
+    },
+    {
+      "source": "/images/icon-dark-512.png",
+      "destination": "/api/favicon?f=512"
     }
   ]
 }
