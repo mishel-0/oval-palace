@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://www.ovalpalaceresort.com/blog</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -327,6 +327,18 @@
   <url>
     <loc>https://www.ovalpalaceresort.com/blog/pan-card-nri-property-india-guide</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ovalpalaceresort.com/blog/nri-investment-from-spain-kerala-guide</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ovalpalaceresort.com/blog/aadhaar-card-nri-property-india-guide</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
